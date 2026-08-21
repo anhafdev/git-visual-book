@@ -1,0 +1,2280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git Visual Book — watch Git work, then never forget it</title>
+<meta name="description" content="An animated book that teaches Git and GitHub with living diagrams and sound, from beginner to professional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#0b0f15; --panel:#131a26; --panel-deep:#0e141f; --edge:#263349;
+  --ink:#e9eef6; --ink-soft:#97a6ba; --ink-faint:#5b6a80;
+  --git-orange:#f05033; --git-orange-soft:#ff8a65;
+  --stage-gold:#f2c14e; --branch-mint:#3fd68f; --remote-sky:#5db1ff; --danger-red:#ff6b6b;
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+  --text-small:clamp(0.74rem,0.68rem + 0.28vw,0.9rem);
+  --text-body:clamp(0.95rem,0.87rem + 0.4vw,1.12rem);
+  --text-lead:clamp(1.02rem,0.9rem + 0.65vw,1.35rem);
+  --text-title:clamp(1.5rem,1.15rem + 1.8vw,2.5rem);
+  --text-hero:clamp(2.1rem,1.2rem + 4.6vw,4.2rem);
+  --space-2xs:clamp(0.35rem,0.28rem + 0.3vw,0.6rem);
+  --space-xs:clamp(0.6rem,0.48rem + 0.55vw,1rem);
+  --space-s:clamp(0.9rem,0.7rem + 0.95vw,1.5rem);
+  --space-m:clamp(1.3rem,1rem + 1.6vw,2.4rem);
+  --space-l:clamp(2rem,1.4rem + 3vw,3.8rem);
+  --radius:clamp(0.8rem,0.65rem + 0.7vw,1.3rem);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--font-display);font-size:var(--text-body);line-height:1.65;min-height:100dvh;background-image:radial-gradient(circle at 18% 8%,rgba(240,80,51,.07),transparent 34%),radial-gradient(circle at 85% 90%,rgba(93,177,255,.06),transparent 40%),linear-gradient(rgba(151,166,186,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(151,166,186,.045) 1px,transparent 1px);background-size:auto,auto,clamp(2rem,4vw,3.2rem) clamp(2rem,4vw,3.2rem),clamp(2rem,4vw,3.2rem) clamp(2rem,4vw,3.2rem)}
+.page-glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% -10%,rgba(240,80,51,.1),transparent 55%)}
+.shell-width{width:min(92vw,72rem);margin-inline:auto}
+.screen{padding-block:var(--space-l);position:relative}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--git-orange);outline-offset:3px;border-radius:0.4rem}
+
+.site-header{width:min(94vw,76rem);margin-inline:auto;padding-block:var(--space-s);gap:var(--space-s)}
+.brand{gap:var(--space-2xs)}
+.brand-mark{width:clamp(1.7rem,1.4rem + 1vw,2.3rem);height:auto}
+.brand-line{stroke:var(--ink-faint);stroke-width:2.5}
+.brand-dot{fill:var(--git-orange)}
+.brand-dot.alt{fill:var(--branch-mint)}
+.brand-name{font-weight:700;letter-spacing:0.02em;font-size:var(--text-body)}
+.sound-button{font-family:var(--font-mono);font-size:var(--text-small);color:var(--ink-soft);border:1px solid var(--edge);border-radius:99rem;padding:var(--space-2xs) var(--space-s);transition:color .2s,border-color .2s}
+.sound-button[aria-pressed="true"]{color:var(--branch-mint);border-color:rgba(63,214,143,.4)}
+
+.eyebrow{font-family:var(--font-mono);font-size:var(--text-small);letter-spacing:0.14em;text-transform:uppercase;color:var(--git-orange-soft);margin:0 0 var(--space-xs)}
+.hero-title{font-size:var(--text-hero);line-height:1.04;letter-spacing:-0.02em;font-weight:700;margin:0}
+.accent-text{color:var(--git-orange)}
+.hero-lead{color:var(--ink-soft);font-size:var(--text-lead);max-width:46ch;margin:var(--space-s) 0 var(--space-m)}
+
+.level-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:var(--space-s)}
+.level-card{background:linear-gradient(160deg,var(--panel),var(--panel-deep));border:1px solid var(--edge);border-radius:var(--radius);padding:var(--space-m);display:flex;flex-direction:column;gap:var(--space-xs);transition:transform .25s,border-color .25s;animation:riseIn .6s cubic-bezier(.2,.8,.3,1) both}
+.level-card:nth-child(2){animation-delay:.1s}
+.level-card:nth-child(3){animation-delay:.2s}
+.level-card.is-ready{cursor:pointer}
+.level-card.is-ready:hover{transform:translateY(-4px);border-color:var(--git-orange)}
+.level-card.is-locked{opacity:.55}
+.level-card.is-complete{border-color:rgba(63,214,143,.5)}
+.level-badge{font-family:var(--font-mono);font-size:var(--text-small);color:var(--ink-soft);border:1px solid var(--edge);border-radius:99rem;padding:0.2em 0.9em}
+.level-badge.ready{color:var(--branch-mint);border-color:rgba(63,214,143,.4)}
+.level-glyph{color:var(--git-orange);font-size:var(--text-lead)}
+.level-name{font-size:var(--text-title);margin:0;letter-spacing:-0.01em}
+.level-pitch{color:var(--ink-soft);margin:0}
+.level-topics{margin:0;padding-left:1.1em;color:var(--ink-soft);font-size:var(--text-small);font-family:var(--font-mono);display:grid;gap:0.3em}
+.level-action{margin-top:auto;padding-top:var(--space-xs);color:var(--git-orange-soft);font-weight:500}
+.level-card.is-complete .level-action{color:var(--branch-mint)}
+
+.lesson-nav{gap:var(--space-s);margin-bottom:var(--space-m);flex-wrap:wrap}
+.ghost-button{color:var(--ink-soft);border:1px solid var(--edge);border-radius:0.7rem;padding:var(--space-2xs) var(--space-s);transition:color .2s,border-color .2s}
+.ghost-button:hover:not(:disabled){color:var(--ink);border-color:var(--ink-faint)}
+.ghost-button:disabled{opacity:.35;cursor:default}
+.accent-button{background:var(--git-orange);color:#160906;font-weight:700;border-radius:0.7rem;padding:var(--space-2xs) var(--space-s);transition:transform .2s,background .2s}
+.accent-button:hover{transform:translateY(-2px);background:var(--git-orange-soft)}
+.lesson-counter{font-family:var(--font-mono);font-size:var(--text-small);color:var(--ink-faint)}
+.progress-rail{display:flex;align-items:center;gap:0}
+.rail-dot{width:clamp(0.72rem,0.6rem + 0.4vw,0.95rem);height:clamp(0.72rem,0.6rem + 0.4vw,0.95rem);border-radius:50%;border:2px solid var(--ink-faint);background:var(--canvas);padding:0;transition:border-color .2s,background .2s,transform .2s}
+.rail-dot.done{background:var(--branch-mint);border-color:var(--branch-mint)}
+.rail-dot.current{border-color:var(--git-orange);transform:scale(1.35)}
+.rail-link{width:clamp(0.7rem,0.5rem + 1vw,1.6rem);height:2px;background:var(--ink-faint);opacity:.5}
+.rail-link.done{background:var(--branch-mint);opacity:1}
+
+.lesson-shell{container-type:inline-size}
+.lesson-grid{display:grid;grid-template-columns:1fr;gap:var(--space-m);align-items:start}
+@container (min-width:53rem){.lesson-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}.stage-panel{position:sticky;top:var(--space-s)}}
+.reading-panel{background:linear-gradient(160deg,var(--panel),var(--panel-deep));border:1px solid var(--edge);border-radius:var(--radius);padding:var(--space-m);animation:riseIn .5s ease both}
+.lesson-title{font-size:var(--text-title);letter-spacing:-0.01em;margin:0 0 var(--space-xs)}
+.reading-body p{color:var(--ink-soft);margin:0 0 var(--space-xs)}
+.reading-body strong{color:var(--ink)}
+.reading-body code,.lesson-tip code{font-family:var(--font-mono);font-size:0.9em;color:var(--stage-gold);background:rgba(242,193,78,.09);border-radius:0.35em;padding:0.1em 0.4em}
+.command-list{display:grid;gap:var(--space-2xs);margin-top:var(--space-s)}
+.command-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2xs) var(--space-xs);background:var(--panel-deep);border:1px solid var(--edge);border-radius:0.7rem;padding:var(--space-2xs) var(--space-xs)}
+.command-code{font-family:var(--font-mono);font-size:var(--text-small);color:var(--branch-mint);word-break:break-word;flex:1 1 12rem}
+.command-copy{font-family:var(--font-mono);font-size:var(--text-small);color:var(--ink-faint);border:1px solid var(--edge);border-radius:0.5rem;padding:0.15em 0.7em;transition:color .2s,border-color .2s}
+.command-copy:hover{color:var(--ink)}
+.command-copy.copied{color:var(--branch-mint);border-color:rgba(63,214,143,.4)}
+.command-meaning{flex-basis:100%;color:var(--ink-faint);font-size:var(--text-small);margin:0}
+.lesson-tip{margin-top:var(--space-s);border-left:3px solid var(--git-orange);background:rgba(240,80,51,.07);border-radius:0 0.7rem 0.7rem 0;padding:var(--space-xs) var(--space-s);color:var(--ink-soft);font-size:var(--text-small)}
+.lesson-tip::before{content:"remember";display:block;font-family:var(--font-mono);letter-spacing:0.14em;text-transform:uppercase;color:var(--git-orange-soft);margin-bottom:0.3em}
+
+.stage-panel{display:grid;gap:var(--space-xs)}
+.stage-frame{background:var(--panel-deep);border:1px solid var(--edge);border-radius:var(--radius);overflow:hidden;box-shadow:0 0 clamp(1.5rem,3vw,3rem) rgba(240,80,51,.06) inset}
+.stage-frame svg{display:block;width:100%;height:auto}
+.stage-toolbar{gap:var(--space-s)}
+.scene-caption{font-family:var(--font-mono);font-size:var(--text-small);color:var(--ink-faint);margin:0;flex:1}
+.lesson-footer{margin-top:var(--space-m);gap:var(--space-s)}
+
+.zone-box{fill:rgba(233,238,246,.02);stroke:var(--edge);stroke-width:1.5}
+.zone-box.remote{stroke:rgba(93,177,255,.55)}
+.zone-title{font-family:var(--font-mono);font-size:13px;fill:var(--ink-soft);letter-spacing:.06em}
+.scene-label{font-family:var(--font-display);font-size:15px;font-weight:500;fill:var(--ink)}
+.scene-sub{font-family:var(--font-mono);font-size:11px;fill:var(--ink-faint)}
+.mono-line{font-family:var(--font-mono);font-size:14px;fill:var(--ink)}
+.output-line{font-family:var(--font-mono);font-size:13px;fill:var(--branch-mint)}
+.success-note{font-family:var(--font-mono);font-size:13px;fill:var(--branch-mint)}
+.danger-note{font-family:var(--font-mono);font-size:13px;fill:var(--danger-red)}
+.hash-text{font-family:var(--font-mono);font-size:10px;fill:var(--ink-faint)}
+.chip-box{fill:#1d2534;stroke:var(--git-orange);stroke-width:1.4}
+.chip-text{font-family:var(--font-mono);font-size:13px;fill:var(--git-orange-soft)}
+.scene-arrow{stroke:var(--ink-faint);stroke-width:2}
+.flow-line{stroke-dasharray:7 7;animation:dashFlow 1.1s linear infinite}
+.flow-line.push{stroke:var(--git-orange)}
+.flow-line.pull{stroke:var(--remote-sky)}
+.laptop-screen{fill:#101826;stroke:#3d4f6b;stroke-width:2}
+.laptop-glass{fill:#0a101b}
+.laptop-base{fill:#2a3850}
+.cloud-shape{fill:#142031;stroke:var(--remote-sky);stroke-width:2}
+.folder-shape{fill:#1c2534;stroke:#48597a;stroke-width:1.6}
+.file-shape{fill:#141c2b;stroke:var(--remote-sky);stroke-width:1.8}
+.file-shape.staged{stroke:var(--stage-gold)}
+.file-shape.saved{stroke:var(--branch-mint)}
+.file-shape.blocked{stroke:var(--danger-red)}
+.file-fold{fill:none;stroke:inherit;stroke:var(--ink-faint);stroke-width:1.4}
+.file-name{font-family:var(--font-mono);font-size:11px;fill:var(--ink-soft)}
+.commit-dot{fill:#12291f;stroke:var(--branch-mint);stroke-width:2.5}
+.rail-line{stroke:var(--ink-faint);stroke-width:2;opacity:.6}
+.terminal-body{fill:#0c1220;stroke:var(--edge);stroke-width:1.5}
+.terminal-bar{fill:#161f30}
+.dot-red{fill:#ff6b6b}.dot-gold{fill:var(--stage-gold)}.dot-mint{fill:var(--branch-mint)}
+.shield-box{fill:rgba(240,80,51,.08);stroke:var(--git-orange);stroke-width:2;stroke-dasharray:6 5}
+.lock-part{fill:#1c2534;stroke:var(--stage-gold);stroke-width:2.2}
+.lock-part.open-mint{stroke:var(--branch-mint)}
+.key-part{fill:none;stroke:var(--stage-gold);stroke-width:2.5}
+.pulse-ring{fill:none;stroke:var(--branch-mint);stroke-width:2;animation:pulseRing 1.1s ease-out 2 both}
+.cursor-mark{fill:var(--git-orange);animation:blinkSoft .9s steps(2) infinite}
+
+.anim-pop,.anim-fade,.anim-vanish,.float-soft,.pulse-ring{transform-box:fill-box;transform-origin:center}
+.anim-pop{animation:popIn .5s cubic-bezier(.2,.9,.3,1.35) both}
+.anim-fade{animation:fadeUp .6s ease both}
+.anim-vanish{animation:vanishOut .55s ease both}
+.float-soft{animation:floatSoft 4.5s ease-in-out infinite}
+.card-shake{animation:shakeX .3s ease-in-out 2}
+@keyframes popIn{from{opacity:0;transform:scale(.45)}to{opacity:1;transform:scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes vanishOut{to{opacity:0;transform:scale(.4)}}
+@keyframes floatSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes pulseRing{from{transform:scale(.5);opacity:.9}to{transform:scale(1.9);opacity:0}}
+@keyframes dashFlow{to{stroke-dashoffset:-28}}
+@keyframes blinkSoft{50%{opacity:0}}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shakeX{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+
+.gold-note {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  fill: var(--stage-gold);
+}
+.mint-stroke {
+  stroke: var(--branch-mint) !important;
+}
+.branch-pill{fill:#12291f;stroke:var(--branch-mint);stroke-width:1.6}
+.branch-pill.orange{fill:#241310;stroke:var(--git-orange)}
+.branch-pill.gold{fill:#241d0e;stroke:var(--stage-gold)}
+.branch-pill.sky{fill:#101b2b;stroke:var(--remote-sky)}
+.pill-text{font-family:var(--font-mono);font-size:12px;fill:var(--branch-mint)}
+.pill-text.orange{fill:var(--git-orange-soft)}
+.pill-text.gold{fill:var(--stage-gold)}
+.pill-text.sky{fill:var(--remote-sky)}
+.ghost-dot{fill:#101b2b;stroke:var(--remote-sky);stroke-width:2;stroke-dasharray:4 4;opacity:.8}
+.conflict-mark{stroke:var(--danger-red);stroke-width:2.5;stroke-linecap:round}
+.merge-link{fill:none;stroke:var(--branch-mint);stroke-width:2;opacity:.75}
+.dim-dot{opacity:.35}
+.release-card{fill:#101b2b;stroke:var(--remote-sky);stroke-width:1.5}
+.commit-dot.bad{fill:#2b1216;stroke:var(--danger-red)}
+.commit-dot.unknown{fill:#131a26;stroke:var(--ink-faint)}
+.gold-stroke{stroke:var(--stage-gold) !important}
+
+/* layout utilities (replaces Tailwind CDN so the file works fully offline) */
+.flex{display:flex}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.is-hidden{display:none !important}
+.comment-row{border-style:dashed}
+
+</style>
+</head>
+<body>
+<div class="page-glow" aria-hidden="true"></div>
+
+<header class="site-header flex items-center justify-between">
+  <button id="brandHome" class="brand flex items-center">
+    <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+      <line x1="18" y1="8" x2="18" y2="28" class="brand-line"></line>
+      <line x1="18" y1="14" x2="27" y2="21" class="brand-line"></line>
+      <circle cx="18" cy="8" r="4" class="brand-dot"></circle>
+      <circle cx="18" cy="28" r="4" class="brand-dot"></circle>
+      <circle cx="27" cy="21" r="4" class="brand-dot alt"></circle>
+    </svg>
+    <span class="brand-name">Git Visual Book</span>
+  </button>
+  <button id="soundButton" class="sound-button" aria-pressed="true"><span class="sound-label">Sound on</span></button>
+</header>
+
+<main id="levelScreen" class="screen shell-width">
+  <p class="eyebrow">An animated book for developers</p>
+  <h1 class="hero-title">Watch Git work.<br><span class="accent-text">Then never forget it.</span></h1>
+  <p class="hero-lead">Every lesson pairs plain-English reading with a living diagram and sound. Commands stop being magic words and turn into pictures your brain keeps. Pick where you are:</p>
+
+  <div class="level-grid">
+    <article class="level-card is-ready" data-level="beginner" role="button" tabindex="0" aria-label="Start the beginner level">
+      <div class="flex items-center justify-between">
+        <span class="level-badge ready">8 lessons · ready</span>
+        <span class="level-glyph">◉</span>
+      </div>
+      <h2 class="level-name">Beginner</h2>
+      <p class="level-pitch">Install Git, understand what it actually is, and push your first project to GitHub with confidence.</p>
+      <ul class="level-topics">
+        <li>Git vs GitHub</li>
+        <li>add → commit → push</li>
+        <li>.gitignore, remove Git, auth</li>
+      </ul>
+      <span class="level-action">Open the book →</span>
+    </article>
+
+    <article class="level-card is-ready" data-level="intermediate" role="button" tabindex="0" aria-label="Start the intermediate level">
+      <div class="flex items-center justify-between">
+        <span class="level-badge ready">10 lessons · ready</span>
+        <span class="level-glyph">◎</span>
+      </div>
+      <h2 class="level-name">Intermediate</h2>
+      <p class="level-pitch">Branching, merging, conflicts, stash, reset vs revert, and the pull request workflow.</p>
+      <ul class="level-topics">
+        <li>branches, merges, conflicts</li>
+        <li>stash, reset vs revert, amend</li>
+        <li>fetch/pull, forks & PRs, tags</li>
+      </ul>
+      <span class="level-action">Open the book →</span>
+    </article>
+
+    <article class="level-card is-ready" data-level="professional" role="button" tabindex="0" aria-label="Start the professional level">
+      <div class="flex items-center justify-between">
+        <span class="level-badge ready">10 lessons · ready</span>
+        <span class="level-glyph">○</span>
+      </div>
+      <h2 class="level-name">Professional</h2>
+      <p class="level-pitch">Interactive rebase, reflog rescues, worktrees, one folder with different repos, and history rewrites.</p>
+      <ul class="level-topics">
+        <li>rebase, cherry-pick, bisect</li>
+        <li>reflog rescues, worktrees</li>
+        <li>multi-remote, lease-push, hooks</li>
+      </ul>
+      <span class="level-action">Open the book →</span>
+    </article>
+  </div>
+</main>
+
+<main id="lessonScreen" class="screen shell-width is-hidden">
+  <nav class="lesson-nav flex items-center justify-between">
+    <button id="backButton" class="ghost-button">← Levels</button>
+    <div id="progressRail" class="progress-rail" role="tablist" aria-label="Lesson progress"></div>
+    <span id="lessonCounter" class="lesson-counter"></span>
+  </nav>
+
+  <section class="lesson-shell">
+    <div class="lesson-grid">
+      <article class="reading-panel">
+        <span id="lessonKicker" class="eyebrow"></span>
+        <h2 id="lessonTitle" class="lesson-title"></h2>
+        <div id="lessonReading" class="reading-body"></div>
+        <div id="commandList" class="command-list"></div>
+        <aside id="lessonTip" class="lesson-tip"></aside>
+      </article>
+
+      <aside class="stage-panel">
+        <div class="stage-frame">
+          <svg id="sceneStage" viewBox="0 0 720 440" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="sceneCaption"></svg>
+        </div>
+        <div class="stage-toolbar flex items-center justify-between">
+          <p id="sceneCaption" class="scene-caption"></p>
+          <button id="replayButton" class="accent-button">↻ Replay</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="lesson-footer flex items-center justify-between">
+    <button id="prevButton" class="ghost-button">← Previous</button>
+    <button id="nextButton" class="accent-button">Next →</button>
+  </footer>
+</main>
+
+<script>
+const soundState = { enabled: true, context: null };
+
+function audioContext() {
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  if (!AudioEngine) return null;
+  if (!soundState.context) soundState.context = new AudioEngine();
+  if (soundState.context.state === "suspended") soundState.context.resume();
+  return soundState.context;
+}
+
+function playTone(frequency, duration, shape, volume, startDelay) {
+  if (!soundState.enabled) return;
+  const context = audioContext();
+  if (!context) return;
+  const oscillator = context.createOscillator();
+  const gain = context.createGain();
+  const startTime = context.currentTime + (startDelay || 0);
+  oscillator.type = shape || "sine";
+  oscillator.frequency.setValueAtTime(frequency, startTime);
+  gain.gain.setValueAtTime(0.0001, startTime);
+  gain.gain.exponentialRampToValueAtTime(volume || 0.12, startTime + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+  oscillator.connect(gain).connect(context.destination);
+  oscillator.start(startTime);
+  oscillator.stop(startTime + duration + 0.05);
+}
+
+function playSlide(fromFrequency, toFrequency, duration, volume) {
+  if (!soundState.enabled) return;
+  const context = audioContext();
+  if (!context) return;
+  const oscillator = context.createOscillator();
+  const gain = context.createGain();
+  const startTime = context.currentTime;
+  oscillator.type = "sine";
+  oscillator.frequency.setValueAtTime(fromFrequency, startTime);
+  oscillator.frequency.exponentialRampToValueAtTime(toFrequency, startTime + duration);
+  gain.gain.setValueAtTime(0.0001, startTime);
+  gain.gain.exponentialRampToValueAtTime(volume || 0.08, startTime + 0.03);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+  oscillator.connect(gain).connect(context.destination);
+  oscillator.start(startTime);
+  oscillator.stop(startTime + duration + 0.05);
+}
+
+function playPop() {
+  playTone(430, 0.09, "triangle", 0.14);
+  playTone(680, 0.12, "triangle", 0.1, 0.04);
+}
+
+function playWhoosh() {
+  playSlide(240, 920, 0.32, 0.07);
+}
+
+function playDrop() {
+  playSlide(720, 170, 0.28, 0.08);
+}
+
+function playSuccess() {
+  [523.25, 659.25, 783.99].forEach((frequency, index) => playTone(frequency, 0.2, "sine", 0.1, index * 0.09));
+}
+
+function playTick() {
+  playTone(1500, 0.03, "square", 0.035);
+}
+
+function playThud() {
+  playTone(130, 0.2, "sawtooth", 0.09);
+  playTone(90, 0.24, "sine", 0.1, 0.02);
+}
+
+function setSoundEnabled(enabled) {
+  soundState.enabled = enabled;
+  if (enabled) playPop();
+}
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const sceneLibrary = {};
+const sceneTimeline = { timers: [], frames: [] };
+
+function schedule(delay, action) {
+  sceneTimeline.timers.push(setTimeout(action, delay));
+}
+
+function stopSceneTimeline() {
+  sceneTimeline.timers.forEach(clearTimeout);
+  sceneTimeline.frames.forEach(cancelAnimationFrame);
+  sceneTimeline.timers = [];
+  sceneTimeline.frames = [];
+}
+
+function makeSvgElement(tag, attributes, parent) {
+  const element = document.createElementNS(SVG_NS, tag);
+  Object.entries(attributes || {}).forEach(([key, value]) => element.setAttribute(key, value));
+  if (parent) parent.appendChild(element);
+  return element;
+}
+
+function clearStage(stage) {
+  while (stage.firstChild) stage.removeChild(stage.firstChild);
+}
+
+function makeGroup(parent, className) {
+  return makeSvgElement("g", className ? { class: className } : {}, parent);
+}
+
+function setPosition(group, x, y, scale) {
+  group.setAttribute("transform", "translate(" + x + " " + y + ") scale(" + (scale || 1) + ")");
+}
+
+function easeInOut(progress) {
+  return progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+}
+
+function moveGroup(group, fromX, fromY, toX, toY, duration, scale, onDone) {
+  const startStamp = performance.now();
+  function step(now) {
+    const progress = Math.min(1, (now - startStamp) / duration);
+    const eased = easeInOut(progress);
+    const x = fromX + (toX - fromX) * eased;
+    const y = fromY + (toY - fromY) * eased;
+    setPosition(group, x, y, scale || 1);
+    if (progress < 1) sceneTimeline.frames.push(requestAnimationFrame(step));
+    else if (onDone) onDone();
+  }
+  sceneTimeline.frames.push(requestAnimationFrame(step));
+}
+
+function drawText(parent, x, y, content, className, anchor) {
+  const text = makeSvgElement("text", { x, y, "text-anchor": anchor || "middle", class: className || "scene-label" }, parent);
+  text.textContent = content;
+  return text;
+}
+
+function drawChip(parent, centerX, centerY, label) {
+  const outer = makeGroup(parent);
+  setPosition(outer, centerX, centerY);
+  const inner = makeGroup(outer, "anim-pop");
+  const width = label.length * 8.2 + 28;
+  makeSvgElement("rect", { x: -width / 2, y: -15, width, height: 30, rx: 15, class: "chip-box" }, inner);
+  drawText(inner, 0, 5, label, "chip-text");
+  return outer;
+}
+
+function drawArrow(parent, x1, y1, x2, y2, className) {
+  return makeSvgElement("line", { x1, y1, x2, y2, class: className || "scene-arrow", "marker-end": "url(#arrowHead)" }, parent);
+}
+
+function drawZone(parent, x, y, width, height, title, extraClass) {
+  const group = makeGroup(parent, "anim-fade");
+  makeSvgElement("rect", { x, y, width, height, rx: 16, class: "zone-box " + (extraClass || "") }, group);
+  drawText(group, x + width / 2, y + 28, title, "zone-title");
+  return group;
+}
+
+function drawLaptop(parent, centerX, centerY, scale) {
+  const outer = makeGroup(parent);
+  setPosition(outer, centerX, centerY, scale);
+  const inner = makeGroup(outer, "anim-pop");
+  makeSvgElement("rect", { x: -46, y: -38, width: 92, height: 62, rx: 6, class: "laptop-screen" }, inner);
+  makeSvgElement("rect", { x: -40, y: -32, width: 80, height: 50, rx: 3, class: "laptop-glass" }, inner);
+  makeSvgElement("rect", { x: -58, y: 26, width: 116, height: 9, rx: 4.5, class: "laptop-base" }, inner);
+  return outer;
+}
+
+function drawCloud(parent, centerX, centerY, scale) {
+  const outer = makeGroup(parent);
+  setPosition(outer, centerX, centerY, scale);
+  const inner = makeGroup(outer, "anim-pop");
+  const body = makeGroup(inner, "float-soft");
+  makeSvgElement("path", { d: "M -38 16 A 19 19 0 0 1 -33 -22 A 25 25 0 0 1 15 -28 A 17 17 0 0 1 40 -4 A 15 15 0 0 1 36 16 Z", class: "cloud-shape" }, body);
+  return outer;
+}
+
+function drawFolder(parent, centerX, centerY, scale, name) {
+  const outer = makeGroup(parent);
+  setPosition(outer, centerX, centerY, scale);
+  const inner = makeGroup(outer, "anim-pop");
+  makeSvgElement("rect", { x: -55, y: -40, width: 46, height: 20, rx: 5, class: "folder-shape" }, inner);
+  makeSvgElement("rect", { x: -55, y: -26, width: 112, height: 62, rx: 9, class: "folder-shape" }, inner);
+  if (name) drawText(inner, 0, 58, name, "file-name");
+  return outer;
+}
+
+function drawFileDoc(parent, centerX, centerY, name) {
+  const outer = makeGroup(parent);
+  setPosition(outer, centerX, centerY);
+  const inner = makeGroup(outer, "anim-pop");
+  makeSvgElement("path", { d: "M -14 -19 h 18 l 10 10 v 28 h -28 z", class: "file-shape" }, inner);
+  makeSvgElement("path", { d: "M 4 -19 v 10 h 10", class: "file-fold" }, inner);
+  if (name) drawText(inner, 0, 36, name, "file-name");
+  return outer;
+}
+
+function drawCommitDot(parent, centerX, centerY, label) {
+  const outer = makeGroup(parent);
+  setPosition(outer, centerX, centerY);
+  const inner = makeGroup(outer, "anim-pop");
+  makeSvgElement("circle", { cx: 0, cy: 0, r: 14, class: "commit-dot" }, inner);
+  if (label) drawText(inner, 0, 32, label, "hash-text");
+  return outer;
+}
+
+function drawPulse(parent, centerX, centerY, radius) {
+  makeSvgElement("circle", { cx: centerX, cy: centerY, r: radius || 22, class: "pulse-ring" }, parent);
+}
+
+function drawTerminal(parent, x, y, width, height) {
+  const group = makeGroup(parent, "anim-fade");
+  makeSvgElement("rect", { x, y, width, height, rx: 12, class: "terminal-body" }, group);
+  makeSvgElement("path", { d: "M " + x + " " + (y + 30) + " v -18 a 12 12 0 0 1 12 -12 h " + (width - 24) + " a 12 12 0 0 1 12 12 v 18 z", class: "terminal-bar" }, group);
+  makeSvgElement("circle", { cx: x + 20, cy: y + 15, r: 5, class: "dot-red" }, group);
+  makeSvgElement("circle", { cx: x + 38, cy: y + 15, r: 5, class: "dot-gold" }, group);
+  makeSvgElement("circle", { cx: x + 56, cy: y + 15, r: 5, class: "dot-mint" }, group);
+  return group;
+}
+
+function typeLine(parent, x, y, fullText, startDelay, charSpeed, className, onDone) {
+  const text = drawText(parent, x, y, "", className || "mono-line", "start");
+  for (let index = 1; index <= fullText.length; index++) {
+    schedule(startDelay + index * charSpeed, () => {
+      text.textContent = fullText.slice(0, index);
+      if (index % 3 === 0) playTick();
+    });
+  }
+  if (onDone) schedule(startDelay + fullText.length * charSpeed + 140, onDone);
+  return text;
+}
+
+function installArrowMarker(stage) {
+  const defs = makeSvgElement("defs", {}, stage);
+  const marker = makeSvgElement("marker", { id: "arrowHead", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
+  makeSvgElement("path", { d: "M 0 0 L 10 5 L 0 10 z", fill: "#97a6ba" }, marker);
+}
+
+function playScene(sceneId, stage) {
+  stopSceneTimeline();
+  clearStage(stage);
+  installArrowMarker(stage);
+  const buildScene = sceneLibrary[sceneId];
+  if (buildScene) buildScene(stage);
+}
+
+function popText(parent, x, y, content, className, anchor) {
+  const group = makeGroup(parent, "anim-pop");
+  drawText(group, x, y, content, className, anchor);
+  return group;
+}
+
+function fadeText(parent, x, y, content, className, anchor) {
+  const group = makeGroup(parent, "anim-fade");
+  drawText(group, x, y, content, className, anchor);
+  return group;
+}
+
+function vanishGroup(group) {
+  const inner = group.querySelector("g");
+  if (inner) inner.classList.add("anim-vanish");
+}
+
+function sceneGitVsGithub(stage) {
+  schedule(200, () => { drawLaptop(stage, 180, 235, 1.2); playPop(); });
+  schedule(600, () => {
+    [150, 180, 210].forEach((x, index) => schedule(index * 140, () => {
+      const dotGroup = makeGroup(stage, "anim-pop");
+      makeSvgElement("circle", { cx: x, cy: 228, r: 6, class: "commit-dot" }, dotGroup);
+      playTick();
+    }));
+    fadeText(stage, 180, 330, "Your laptop", "scene-label");
+    fadeText(stage, 180, 352, "runs Git — the tool", "scene-sub");
+  });
+  schedule(1100, () => {
+    drawCloud(stage, 540, 150, 1.4);
+    playPop();
+    fadeText(stage, 540, 245, "GitHub", "scene-label");
+    fadeText(stage, 540, 267, "the website that hosts repos", "scene-sub");
+  });
+  schedule(1900, () => {
+    drawArrow(stage, 250, 195, 458, 158, "scene-arrow flow-line push");
+    popText(stage, 354, 148, "git push", "chip-text");
+    playWhoosh();
+  });
+  schedule(2700, () => {
+    drawArrow(stage, 458, 212, 268, 250, "scene-arrow flow-line pull");
+    popText(stage, 363, 262, "git pull · git clone", "chip-text");
+    playWhoosh();
+  });
+  schedule(3400, () => { drawPulse(stage, 540, 150, 46); playPop(); });
+  schedule(3900, () => fadeText(stage, 360, 412, "Two different things — Git keeps working with zero internet", "scene-sub"));
+}
+
+function sceneInstallSetup(stage) {
+  drawTerminal(stage, 90, 55, 540, 330);
+  const caret = makeSvgElement("rect", { x: 115, y: 92, width: 8, height: 16, class: "cursor-mark" }, stage);
+  schedule(500, () => caret.remove());
+  typeLine(stage, 115, 106, '$ git config --global user.name "Ada Dev"', 500, 22, "mono-line", () => { popText(stage, 486, 106, "✓", "success-note"); playPop(); });
+  typeLine(stage, 115, 140, '$ git config --global user.email "ada@dev.io"', 2300, 22, "mono-line", () => { popText(stage, 512, 140, "✓", "success-note"); playPop(); });
+  typeLine(stage, 115, 174, "$ git config --global init.defaultBranch main", 4100, 22, "mono-line", () => { popText(stage, 512, 174, "✓", "success-note"); playPop(); });
+  typeLine(stage, 115, 212, "$ git config --list", 5500, 24, "mono-line");
+  schedule(6300, () => popText(stage, 115, 244, "user.name=Ada Dev", "output-line", "start"));
+  schedule(6550, () => popText(stage, 115, 272, "user.email=ada@dev.io", "output-line", "start"));
+  schedule(6800, () => popText(stage, 115, 300, "init.defaultbranch=main", "output-line", "start"));
+  schedule(7200, () => { popText(stage, 360, 348, "every commit will now carry your signature", "success-note"); playSuccess(); });
+  schedule(7700, () => fadeText(stage, 360, 416, "one-time setup — Git remembers this forever", "scene-sub"));
+}
+
+function sceneInitClone(stage) {
+  makeSvgElement("line", { x1: 360, y1: 70, x2: 360, y2: 385, class: "rail-line" }, stage);
+  schedule(200, () => { drawChip(stage, 180, 82, "git init"); playPop(); });
+  schedule(800, () => { drawFolder(stage, 180, 218, 1, "my-project"); playPop(); });
+  schedule(1600, () => { drawChip(stage, 232, 162, ".git"); drawPulse(stage, 232, 162, 24); playPop(); });
+  schedule(2300, () => popText(stage, 180, 330, "hidden .git folder created", "success-note"));
+  schedule(2900, () => { drawChip(stage, 540, 82, "git clone <url>"); playPop(); });
+  schedule(3400, () => { drawCloud(stage, 540, 158, 0.9); playPop(); });
+  schedule(4000, () => {
+    const copyFolder = drawFolder(stage, 540, 168, 0.55, "");
+    playWhoosh();
+    moveGroup(copyFolder, 540, 168, 540, 290, 800, 0.55, () => { drawChip(stage, 568, 262, ".git"); playPop(); });
+  });
+  schedule(5300, () => popText(stage, 540, 348, "full copy + full history", "success-note"));
+  schedule(5900, () => fadeText(stage, 360, 416, "init starts fresh here · clone downloads what already exists", "scene-sub"));
+}
+
+function sceneAddCommitPush(stage) {
+  const zoneTitles = ["working dir", "staging", "local repo", "GitHub"];
+  const zoneStarts = [18, 198, 378, 558];
+  zoneStarts.forEach((zoneX, index) => schedule(index * 160, () => {
+    drawZone(stage, zoneX, 125, 148, 195, zoneTitles[index], index === 3 ? "remote" : "");
+    playTick();
+  }));
+  schedule(800, () => drawCloud(stage, 632, 272, 0.62));
+  let fileGroup = null;
+  let commitGroup = null;
+  schedule(1100, () => { fileGroup = drawFileDoc(stage, 92, 245, "app.js"); playPop(); });
+  schedule(2000, () => { drawChip(stage, 182, 92, "git add"); playPop(); });
+  schedule(2450, () => {
+    playWhoosh();
+    moveGroup(fileGroup, 92, 245, 272, 245, 650, 1, () => {
+      fileGroup.querySelector(".file-shape").classList.add("staged");
+      playTick();
+    });
+  });
+  schedule(3600, () => { drawChip(stage, 362, 92, "git commit -m"); playPop(); });
+  schedule(4100, () => {
+    vanishGroup(fileGroup);
+    commitGroup = drawCommitDot(stage, 452, 228, "a1f9c2e");
+    playPop();
+  });
+  schedule(5200, () => { drawChip(stage, 542, 92, "git push"); playPop(); });
+  schedule(5650, () => {
+    playWhoosh();
+    moveGroup(commitGroup, 452, 228, 632, 218, 700, 1, () => {
+      drawPulse(stage, 632, 240, 30);
+      playSuccess();
+      popText(stage, 632, 352, "backed up ✓", "success-note");
+    });
+  });
+  schedule(7000, () => fadeText(stage, 360, 408, "add stages it · commit saves it · push publishes it", "scene-sub"));
+}
+
+Object.assign(sceneLibrary, {
+  "git-vs-github": sceneGitVsGithub,
+  "install-setup": sceneInstallSetup,
+  "init-clone": sceneInitClone,
+  "add-commit-push": sceneAddCommitPush
+});
+
+function sceneStatusLog(stage) {
+  makeSvgElement("line", { x1: 360, y1: 70, x2: 360, y2: 385, class: "rail-line" }, stage);
+  schedule(200, () => { drawChip(stage, 180, 75, "git status"); playPop(); });
+  const fileRows = [
+    { name: "app.js", y: 150, state: "clean ✓", stateClass: "success-note", shapeClass: "saved" },
+    { name: "index.html", y: 215, state: "modified", stateClass: "gold-note", shapeClass: "staged" },
+    { name: "notes.txt", y: 280, state: "untracked", stateClass: "danger-note", shapeClass: "blocked" }
+  ];
+  const rowGroups = [];
+  fileRows.forEach((row, index) => schedule(800 + index * 180, () => {
+    const rowGroup = drawFileDoc(stage, 78, row.y, "");
+    drawText(rowGroup.querySelector("g"), 30, 5, row.name, "mono-line", "start");
+    rowGroups.push(rowGroup);
+    playTick();
+  }));
+  fileRows.forEach((row, index) => schedule(2100 + index * 650, () => {
+    popText(stage, 210, row.y + 5, row.state, row.stateClass, "start");
+    rowGroups[index].querySelector(".file-shape").classList.add(row.shapeClass);
+    playTick();
+  }));
+  schedule(4300, () => { drawChip(stage, 520, 75, "git log --oneline"); playPop(); });
+  schedule(4700, () => makeSvgElement("line", { x1: 448, y1: 145, x2: 448, y2: 345, class: "rail-line" }, stage));
+  const commits = [
+    { y: 325, text: "e3d9b21  first commit" },
+    { y: 245, text: "8a2f4c7  add login page" },
+    { y: 165, text: "9f1c3aa  fix navbar bug" }
+  ];
+  commits.forEach((commit, index) => schedule(5000 + index * 500, () => {
+    drawCommitDot(stage, 448, commit.y, "");
+    popText(stage, 472, commit.y + 4, commit.text, "hash-text", "start");
+    playPop();
+  }));
+  schedule(6900, () => fadeText(stage, 360, 414, "status = right now · log = the story so far", "scene-sub"));
+}
+
+function sceneGitignore(stage) {
+  schedule(200, () => drawZone(stage, 548, 150, 154, 150, "git add .", "remote"));
+  schedule(500, () => {
+    makeSvgElement("rect", { x: 418, y: 118, width: 26, height: 214, rx: 13, class: "shield-box" }, stage);
+    popText(stage, 431, 100, ".gitignore", "chip-text");
+    playPop();
+  });
+  const travellers = [
+    { name: "app.js", pass: true },
+    { name: "node_modules/", pass: false },
+    { name: ".env", pass: false },
+    { name: "logo.png", pass: true }
+  ];
+  travellers.forEach((traveller, index) => schedule(1100 + index * 1500, () => {
+    const docGroup = drawFileDoc(stage, 72, 225, traveller.name);
+    playPop();
+    schedule(380, () => {
+      playWhoosh();
+      if (traveller.pass) {
+        moveGroup(docGroup, 72, 225, 625, 225, 950, 1, () => {
+          vanishGroup(docGroup);
+          drawPulse(stage, 625, 225, 22);
+          playTick();
+        });
+      } else {
+        moveGroup(docGroup, 72, 225, 382, 225, 620, 1, () => {
+          docGroup.querySelector(".file-shape").classList.add("blocked");
+          playThud();
+          moveGroup(docGroup, 382, 225, 382, 356, 520, 1, () => vanishGroup(docGroup));
+        });
+      }
+    });
+  }));
+  schedule(7500, () => popText(stage, 360, 395, "secrets & junk never reach the repo", "success-note"));
+  schedule(8000, () => fadeText(stage, 360, 424, "write the ignore list before your first git add", "scene-sub"));
+}
+
+function sceneRemoveGit(stage) {
+  let badgeGroup = null;
+  const historyDots = [];
+  schedule(200, () => { drawFolder(stage, 150, 205, 1, "my-project"); playPop(); });
+  schedule(700, () => { badgeGroup = drawChip(stage, 202, 148, ".git"); playPop(); });
+  const historyLine = makeSvgElement("line", { x1: 240, y1: 205, x2: 560, y2: 205, class: "rail-line", opacity: 0 }, stage);
+  schedule(1000, () => historyLine.setAttribute("opacity", 0.6));
+  [290, 370, 450, 530].forEach((dotX, index) => schedule(1100 + index * 160, () => {
+    historyDots.push(drawCommitDot(stage, dotX, 205, ""));
+    playTick();
+  }));
+  typeLine(stage, 250, 72, "$ rm -rf .git", 2300, 34, "mono-line");
+  schedule(3100, () => { vanishGroup(badgeGroup); playDrop(); });
+  schedule(3500, () => [3, 2, 1, 0].forEach((dotIndex, order) => schedule(order * 240, () => {
+    vanishGroup(historyDots[dotIndex]);
+    playTick();
+  })));
+  schedule(4600, () => historyLine.setAttribute("class", "rail-line anim-vanish"));
+  schedule(4900, () => popText(stage, 400, 250, "every commit erased — no undo", "danger-note"));
+  schedule(5600, () => {
+    drawFileDoc(stage, 108, 330, "app.js");
+    drawFileDoc(stage, 196, 330, "style.css");
+    popText(stage, 260, 330, "your working files stay ✓", "success-note", "start");
+    playPop();
+  });
+  schedule(6400, () => fadeText(stage, 360, 418, "deleting .git removes Git from a project · git init starts over", "scene-sub"));
+}
+
+function sceneGithubAuth(stage) {
+  schedule(200, () => drawZone(stage, 28, 78, 318, 252, "HTTPS + token"));
+  schedule(400, () => drawZone(stage, 374, 78, 318, 252, "SSH key", "remote"));
+  let lockBody = null;
+  let lockShackle = null;
+  schedule(900, () => {
+    const lockGroup = makeGroup(stage, "anim-pop");
+    lockShackle = makeSvgElement("path", { d: "M 170 212 a 16 16 0 0 1 32 0", class: "key-part" }, lockGroup);
+    lockBody = makeSvgElement("rect", { x: 162, y: 212, width: 48, height: 40, rx: 8, class: "lock-part" }, lockGroup);
+    playPop();
+  });
+  schedule(1500, () => {
+    const tokenChip = drawChip(stage, 100, 302, "ghp_a1b2…");
+    schedule(500, () => {
+      playWhoosh();
+      moveGroup(tokenChip, 100, 302, 186, 296, 700, 1, () => {
+        lockBody.classList.add("mint-stroke");
+        lockShackle.classList.add("mint-stroke");
+        drawPulse(stage, 186, 232, 30);
+        playPop();
+      });
+    });
+  });
+  schedule(3100, () => fadeText(stage, 186, 352, "paste the token once — Git remembers it", "scene-sub"));
+  schedule(1100, () => drawTerminal(stage, 398, 108, 272, 118));
+  typeLine(stage, 414, 158, "$ ssh-keygen -t ed25519", 1600, 26, "mono-line");
+  let keyGroup = null;
+  schedule(2600, () => {
+    keyGroup = makeGroup(stage);
+    setPosition(keyGroup, 452, 288);
+    const keyInner = makeGroup(keyGroup, "anim-pop");
+    makeSvgElement("circle", { cx: 0, cy: 0, r: 9, class: "key-part" }, keyInner);
+    makeSvgElement("path", { d: "M 9 0 h 26 M 26 0 v 9 M 35 0 v 7", class: "key-part" }, keyInner);
+    playPop();
+  });
+  schedule(2900, () => drawCloud(stage, 604, 296, 0.55));
+  schedule(3600, () => {
+    playWhoosh();
+    moveGroup(keyGroup, 452, 288, 576, 292, 700, 1, () => {
+      drawPulse(stage, 604, 296, 26);
+      playSuccess();
+    });
+  });
+  schedule(4800, () => fadeText(stage, 533, 352, "key added on GitHub — never type again", "scene-sub"));
+  schedule(5600, () => fadeText(stage, 360, 416, "both work: HTTPS is quicker to start · SSH is smoother forever", "scene-sub"));
+}
+
+Object.assign(sceneLibrary, {
+  "status-log": sceneStatusLog,
+  "gitignore": sceneGitignore,
+  "remove-git": sceneRemoveGit,
+  "github-auth": sceneGithubAuth
+});
+
+function drawBranchPill(parent, centerX, centerY, label, extraClass) {
+  const outer = makeGroup(parent);
+  setPosition(outer, centerX, centerY);
+  const inner = makeGroup(outer, "anim-pop");
+  const width = label.length * 7.4 + 22;
+  makeSvgElement("rect", { x: -width / 2, y: -12, width, height: 24, rx: 12, class: "branch-pill " + (extraClass || "") }, inner);
+  drawText(inner, 0, 4, label, "pill-text " + (extraClass || ""));
+  return outer;
+}
+
+function drawGhostCommit(parent, centerX, centerY, label) {
+  const outer = makeGroup(parent);
+  setPosition(outer, centerX, centerY);
+  const inner = makeGroup(outer, "anim-pop");
+  makeSvgElement("circle", { cx: 0, cy: 0, r: 14, class: "ghost-dot" }, inner);
+  if (label) drawText(inner, 0, 32, label, "hash-text");
+  return outer;
+}
+
+function drawConflictBurst(parent, centerX, centerY) {
+  const outer = makeGroup(parent);
+  setPosition(outer, centerX, centerY);
+  const inner = makeGroup(outer, "anim-pop");
+  const spokes = [[0, -20, 0, -32], [15, -15, 23, -23], [20, 0, 32, 0], [15, 15, 23, 23], [0, 20, 0, 32], [-15, 15, -23, 23], [-20, 0, -32, 0], [-15, -15, -23, -23]];
+  spokes.forEach(([x1, y1, x2, y2]) => makeSvgElement("line", { x1, y1, x2, y2, class: "conflict-mark" }, inner));
+  return outer;
+}
+
+function sceneBranchBasics(stage) {
+  makeSvgElement("line", { x1: 80, y1: 210, x2: 640, y2: 210, class: "rail-line" }, stage);
+  [150, 250, 350].forEach((x, index) => schedule(200 + index * 180, () => { drawCommitDot(stage, x, 210, ""); playTick(); }));
+  let mainPill = null;
+  let featurePill = null;
+  let headMark = null;
+  schedule(900, () => { mainPill = drawBranchPill(stage, 350, 158, "main", "orange"); playPop(); });
+  schedule(1200, () => { headMark = fadeText(stage, 350, 128, "HEAD", "scene-sub"); });
+  schedule(1800, () => { drawChip(stage, 190, 78, "git switch -c feature"); playPop(); });
+  schedule(2400, () => {
+    featurePill = drawBranchPill(stage, 350, 262, "feature");
+    drawPulse(stage, 350, 210, 24);
+    playPop();
+  });
+  let movingHead = null;
+  schedule(2800, () => {
+    headMark.remove();
+    movingHead = fadeText(stage, 350, 296, "HEAD", "scene-sub");
+    popText(stage, 80, 262, "same commit, zero copying", "scene-sub", "start");
+  });
+  schedule(3600, () => { drawCommitDot(stage, 450, 210, ""); playPop(); moveGroup(featurePill, 350, 262, 450, 262, 500); });
+  schedule(4500, () => {
+    drawCommitDot(stage, 550, 210, "");
+    playPop();
+    moveGroup(featurePill, 450, 262, 550, 262, 500);
+    movingHead.remove();
+    fadeText(stage, 550, 296, "HEAD", "scene-sub");
+  });
+  schedule(5400, () => { drawPulse(stage, 350, 158, 26); popText(stage, 350, 120, "main stayed put", "gold-note"); playTick(); });
+  schedule(6100, () => popText(stage, 360, 350, "a branch is a movable name tag on a commit", "success-note"));
+  schedule(6700, () => fadeText(stage, 360, 416, "HEAD = the branch you are standing on right now", "scene-sub"));
+}
+
+function sceneMergeFlow(stage) {
+  schedule(200, () => fadeText(stage, 92, 62, "case 1 · fast-forward", "zone-title", "start"));
+  makeSvgElement("line", { x1: 90, y1: 120, x2: 460, y2: 120, class: "rail-line" }, stage);
+  [130, 230, 330].forEach((x, index) => schedule(300 + index * 150, () => { drawCommitDot(stage, x, 120, ""); playTick(); }));
+  let slidingMain = null;
+  schedule(900, () => { slidingMain = drawBranchPill(stage, 130, 80, "main", "orange"); });
+  schedule(1200, () => drawBranchPill(stage, 330, 164, "feature"));
+  schedule(1800, () => { drawChip(stage, 575, 92, "git merge feature"); playPop(); });
+  schedule(2400, () => { playWhoosh(); moveGroup(slidingMain, 130, 80, 330, 80, 700); });
+  schedule(3200, () => popText(stage, 470, 168, "pointer slides — no new commit", "gold-note", "start"));
+  schedule(4000, () => fadeText(stage, 92, 222, "case 2 · both branches moved", "zone-title", "start"));
+  schedule(4200, () => {
+    makeSvgElement("line", { x1: 90, y1: 320, x2: 560, y2: 320, class: "rail-line" }, stage);
+    makeSvgElement("path", { d: "M 220 320 C 260 320 280 260 340 260", class: "rail-line", fill: "none" }, stage);
+  });
+  schedule(4400, () => drawCommitDot(stage, 130, 320, ""));
+  schedule(4550, () => drawCommitDot(stage, 220, 320, ""));
+  schedule(4750, () => { drawCommitDot(stage, 340, 260, ""); drawBranchPill(stage, 415, 260, "feature"); playTick(); });
+  schedule(4950, () => { drawCommitDot(stage, 340, 320, ""); drawBranchPill(stage, 340, 368, "main", "orange"); playTick(); });
+  schedule(5600, () => {
+    makeSvgElement("path", { d: "M 340 260 C 400 262 420 300 452 312", class: "merge-link" }, stage);
+    drawCommitDot(stage, 460, 320, "merge");
+    drawPulse(stage, 460, 320, 24);
+    playSuccess();
+  });
+  schedule(6300, () => popText(stage, 600, 296, "two parents —", "success-note"));
+  schedule(6450, () => popText(stage, 600, 316, "both histories kept", "success-note"));
+  schedule(7000, () => fadeText(stage, 360, 424, "always stand on the branch you are merging INTO", "scene-sub"));
+}
+
+function sceneMergeConflicts(stage) {
+  let leftDoc = null;
+  let rightDoc = null;
+  let burst = null;
+  schedule(200, () => { drawCommitDot(stage, 120, 96, "main"); leftDoc = drawFileDoc(stage, 120, 158, "app.css"); playPop(); });
+  schedule(600, () => { drawCommitDot(stage, 600, 96, "feature"); rightDoc = drawFileDoc(stage, 600, 158, "app.css"); playPop(); });
+  schedule(1200, () => { drawChip(stage, 360, 60, "git merge feature"); playPop(); });
+  schedule(1800, () => {
+    playWhoosh();
+    moveGroup(leftDoc, 120, 158, 320, 148, 700);
+    moveGroup(rightDoc, 600, 158, 400, 148, 700, 1, () => {
+      burst = drawConflictBurst(stage, 360, 145);
+      leftDoc.querySelector(".file-shape").classList.add("blocked");
+      rightDoc.querySelector(".file-shape").classList.add("blocked");
+      popText(stage, 360, 102, "CONFLICT — both changed line 4", "danger-note");
+      playThud();
+    });
+  });
+  schedule(3100, () => drawTerminal(stage, 150, 205, 420, 150));
+  const markerLines = [
+    { text: "<<<<<<< HEAD", kind: "danger-note" },
+    { text: "color: blue;", kind: "mono-line" },
+    { text: "=======", kind: "danger-note" },
+    { text: "color: green;", kind: "mono-line" },
+    { text: ">>>>>>> feature", kind: "danger-note" }
+  ];
+  markerLines.forEach((line, index) => schedule(3500 + index * 320, () => { popText(stage, 172, 254 + index * 20, line.text, line.kind, "start"); playTick(); }));
+  schedule(5600, () => { drawChip(stage, 360, 385, "edit → git add → git commit"); playPop(); });
+  schedule(6400, () => {
+    vanishGroup(burst);
+    vanishGroup(rightDoc);
+    leftDoc.querySelector(".file-shape").classList.remove("blocked");
+    leftDoc.querySelector(".file-shape").classList.add("saved");
+    moveGroup(leftDoc, 320, 148, 360, 148, 450, 1, () => { drawPulse(stage, 360, 145, 26); playSuccess(); });
+  });
+  schedule(7200, () => popText(stage, 610, 385, "merged ✓", "success-note"));
+  schedule(7700, () => fadeText(stage, 360, 424, "a conflict is Git asking a human to choose — nothing is broken", "scene-sub"));
+}
+
+Object.assign(sceneLibrary, {
+  "branch-basics": sceneBranchBasics,
+  "merge-flow": sceneMergeFlow,
+  "merge-conflicts": sceneMergeConflicts
+});
+
+function sceneDiffInspect(stage) {
+  const zones = [
+    { x: 25, title: "working dir" },
+    { x: 265, title: "staging" },
+    { x: 505, title: "last commit" }
+  ];
+  zones.forEach((zone, index) => schedule(200 + index * 160, () => {
+    drawZone(stage, zone.x, 58, 190, 90, zone.title, index === 2 ? "remote" : "");
+    playTick();
+  }));
+  schedule(1000, () => { drawArrow(stage, 145, 176, 335, 176, "scene-arrow"); popText(stage, 240, 200, "git diff", "chip-text"); playPop(); });
+  schedule(1700, () => { drawArrow(stage, 385, 176, 575, 176, "scene-arrow"); popText(stage, 480, 200, "git diff --staged", "chip-text"); playPop(); });
+  schedule(2500, () => drawTerminal(stage, 130, 224, 460, 152));
+  schedule(2700, () => typeLine(stage, 150, 272, "$ git diff", 200, 30, "mono-line"));
+  schedule(3700, () => { popText(stage, 150, 298, "- background: white;", "danger-note", "start"); playTick(); });
+  schedule(4100, () => { popText(stage, 150, 320, "+ background: navy;", "output-line", "start"); playTick(); });
+  schedule(4500, () => { popText(stage, 150, 342, "+ font-size: 1.2rem;", "output-line", "start"); playTick(); });
+  schedule(5100, () => popText(stage, 360, 366, "− is what you removed · + is what you wrote", "scene-sub"));
+  schedule(5800, () => { popText(stage, 360, 398, "git diff main..feature → compare whole branches", "gold-note"); playPop(); });
+  schedule(6400, () => fadeText(stage, 360, 424, "read the diff before every commit — it is your last proofread", "scene-sub"));
+}
+
+function sceneStashWip(stage) {
+  schedule(200, () => drawZone(stage, 60, 200, 280, 172, "working desk"));
+  schedule(400, () => drawZone(stage, 430, 58, 240, 132, "stash shelf", "remote"));
+  let firstDoc = null;
+  let secondDoc = null;
+  let shelfLabel = null;
+  schedule(800, () => { firstDoc = drawFileDoc(stage, 140, 292, "half.js"); firstDoc.querySelector(".file-shape").classList.add("staged"); playPop(); });
+  schedule(1050, () => { secondDoc = drawFileDoc(stage, 240, 292, "wip.css"); secondDoc.querySelector(".file-shape").classList.add("staged"); playPop(); });
+  schedule(1700, () => { drawChip(stage, 160, 90, "git stash"); playPop(); });
+  schedule(2300, () => {
+    playWhoosh();
+    moveGroup(firstDoc, 140, 292, 500, 128, 750);
+    moveGroup(secondDoc, 240, 292, 590, 128, 750, 1, () => { shelfLabel = popText(stage, 550, 176, "stash@{0}", "gold-note"); playDrop(); });
+  });
+  schedule(3400, () => popText(stage, 200, 250, "desk clean ✓", "success-note"));
+  schedule(4000, () => { drawChip(stage, 172, 132, "git switch main"); playPop(); });
+  schedule(4600, () => popText(stage, 380, 250, "…do other work…", "scene-sub", "start"));
+  schedule(5300, () => { drawChip(stage, 168, 174, "git stash pop"); playPop(); });
+  schedule(5900, () => {
+    playWhoosh();
+    moveGroup(firstDoc, 500, 128, 140, 292, 750);
+    moveGroup(secondDoc, 590, 128, 240, 292, 750, 1, () => {
+      if (shelfLabel) shelfLabel.remove();
+      drawPulse(stage, 190, 292, 30);
+      playSuccess();
+    });
+  });
+  schedule(7000, () => popText(stage, 550, 226, "shelf empty again", "scene-sub"));
+  schedule(7500, () => fadeText(stage, 360, 424, "stash is a stack — pop takes the newest one back off", "scene-sub"));
+}
+
+function sceneUndoWork(stage) {
+  makeSvgElement("line", { x1: 100, y1: 95, x2: 620, y2: 95, class: "rail-line" }, stage);
+  const railDots = [];
+  [[180, "a11"], [300, "b22"], [420, "c33"]].forEach(([x, label], index) => schedule(200 + index * 150, () => {
+    railDots.push(drawCommitDot(stage, x, 95, label));
+    playTick();
+  }));
+  let mainPill = null;
+  schedule(800, () => { mainPill = drawBranchPill(stage, 420, 52, "main", "orange"); });
+  schedule(1400, () => { drawChip(stage, 140, 180, "git restore app.js"); playPop(); });
+  schedule(1900, () => {
+    const restoredDoc = drawFileDoc(stage, 140, 252, "app.js");
+    restoredDoc.querySelector(".file-shape").classList.add("staged");
+    schedule(600, () => {
+      restoredDoc.querySelector(".file-shape").classList.remove("staged");
+      drawPulse(stage, 140, 252, 24);
+      playTick();
+    });
+  });
+  schedule(2900, () => popText(stage, 140, 320, "uncommitted edits gone", "gold-note"));
+  schedule(3600, () => { drawChip(stage, 360, 180, "git reset --hard HEAD~1"); playPop(); });
+  schedule(4200, () => {
+    moveGroup(mainPill, 420, 52, 300, 52, 600);
+    railDots[2].classList.add("dim-dot");
+    playThud();
+  });
+  schedule(4900, () => popText(stage, 360, 320, "commit c33 destroyed", "danger-note"));
+  schedule(5200, () => popText(stage, 360, 344, "(--soft / --mixed keep your work)", "scene-sub"));
+  schedule(5900, () => { drawChip(stage, 580, 180, "git revert b22"); playPop(); });
+  schedule(6400, () => { drawCommitDot(stage, 580, 252, "d44"); drawPulse(stage, 580, 252, 24); playSuccess(); });
+  schedule(6900, () => popText(stage, 580, 320, "new commit that undoes b22", "success-note"));
+  schedule(7200, () => popText(stage, 580, 344, "history untouched — team safe", "scene-sub"));
+  schedule(7800, () => fadeText(stage, 360, 416, "reset rewrites the past · revert adds to it — share only reverts", "scene-sub"));
+}
+
+function sceneAmendFix(stage) {
+  makeSvgElement("line", { x1: 100, y1: 200, x2: 540, y2: 200, class: "rail-line" }, stage);
+  let lastDot = null;
+  [[170, ""], [290, ""], [410, "c9a41f2"]].forEach(([x, label], index) => schedule(200 + index * 160, () => {
+    lastDot = drawCommitDot(stage, x, 200, label);
+    playTick();
+  }));
+  schedule(900, () => drawFileDoc(stage, 130, 272, "forgot.js"));
+  schedule(1500, () => { drawChip(stage, 250, 92, "git add forgot.js"); playPop(); });
+  schedule(2100, () => { drawChip(stage, 465, 92, "git commit --amend"); playPop(); });
+  schedule(2800, () => {
+    drawPulse(stage, 410, 200, 26);
+    lastDot.querySelector("text").textContent = "e77b3d0";
+    playPop();
+  });
+  schedule(3300, () => popText(stage, 410, 262, "same spot on the rail — brand new hash", "gold-note"));
+  schedule(4200, () => { drawCloud(stage, 620, 100, 0.6); playPop(); });
+  schedule(4700, () => drawGhostCommit(stage, 620, 128, "c9a41f2"));
+  schedule(5400, () => popText(stage, 360, 330, "already pushed? the old hash still lives on GitHub", "danger-note"));
+  schedule(5800, () => popText(stage, 360, 354, "teammates who pulled it now disagree with you", "scene-sub"));
+  schedule(6600, () => fadeText(stage, 360, 420, "amend freely before pushing — almost never after", "scene-sub"));
+}
+
+Object.assign(sceneLibrary, {
+  "diff-inspect": sceneDiffInspect,
+  "stash-wip": sceneStashWip,
+  "undo-work": sceneUndoWork,
+  "amend-fix": sceneAmendFix
+});
+
+function sceneRemoteSync(stage) {
+  schedule(200, () => { drawLaptop(stage, 150, 340, 0.85); fadeText(stage, 150, 404, "your machine", "scene-sub"); });
+  schedule(500, () => { drawCloud(stage, 570, 96, 1); fadeText(stage, 570, 162, "origin · GitHub", "scene-sub"); });
+  schedule(900, () => {
+    makeSvgElement("line", { x1: 90, y1: 252, x2: 250, y2: 252, class: "rail-line" }, stage);
+    drawCommitDot(stage, 130, 252, "");
+    drawCommitDot(stage, 200, 252, "");
+    drawBranchPill(stage, 130, 210, "main", "orange");
+    playPop();
+  });
+  let firstGhost = null;
+  let secondGhost = null;
+  schedule(1700, () => { drawChip(stage, 350, 56, "git fetch"); playPop(); });
+  schedule(2200, () => { drawArrow(stage, 515, 152, 450, 208, "scene-arrow flow-line pull"); playWhoosh(); });
+  schedule(2700, () => {
+    firstGhost = drawGhostCommit(stage, 410, 252, "");
+    secondGhost = drawGhostCommit(stage, 480, 252, "");
+    drawBranchPill(stage, 480, 296, "origin/main", "sky");
+    popText(stage, 450, 330, "downloaded — your files untouched", "gold-note");
+  });
+  schedule(4000, () => { drawChip(stage, 350, 98, "git pull"); playPop(); });
+  schedule(4600, () => {
+    playWhoosh();
+    moveGroup(firstGhost, 410, 252, 270, 252, 650);
+    moveGroup(secondGhost, 480, 252, 340, 252, 650, 1, () => {
+      makeSvgElement("line", { x1: 250, y1: 252, x2: 360, y2: 252, class: "rail-line" }, stage);
+      firstGhost.querySelector(".ghost-dot").setAttribute("class", "commit-dot");
+      secondGhost.querySelector(".ghost-dot").setAttribute("class", "commit-dot");
+      drawPulse(stage, 340, 252, 26);
+      playSuccess();
+    });
+  });
+  schedule(5700, () => popText(stage, 305, 300, "pull = fetch + merge", "success-note"));
+  schedule(6400, () => { drawChip(stage, 480, 380, "git push -u origin feature"); playPop(); });
+  schedule(7000, () => {
+    const travellingPill = drawBranchPill(stage, 300, 340, "feature");
+    playWhoosh();
+    moveGroup(travellingPill, 300, 340, 570, 120, 800, 1, () => { drawPulse(stage, 570, 110, 30); playPop(); });
+  });
+  schedule(8100, () => fadeText(stage, 360, 424, "-u links your branch to its remote copy — plain git push works after", "scene-sub"));
+}
+
+function sceneForkPr(stage) {
+  schedule(200, () => { drawCloud(stage, 560, 106, 1); fadeText(stage, 560, 172, "original repo", "scene-sub"); });
+  schedule(800, () => { drawArrow(stage, 480, 88, 255, 88, "scene-arrow flow-line pull"); popText(stage, 365, 72, "1 · fork on GitHub", "chip-text"); playWhoosh(); });
+  schedule(1500, () => { drawCloud(stage, 170, 106, 1); fadeText(stage, 170, 172, "your fork", "scene-sub"); });
+  schedule(2300, () => {
+    drawArrow(stage, 165, 165, 300, 296, "scene-arrow flow-line pull");
+    popText(stage, 158, 240, "2 · git clone", "chip-text", "start");
+    playWhoosh();
+  });
+  schedule(2800, () => drawLaptop(stage, 360, 336, 0.85));
+  schedule(3400, () => { drawBranchPill(stage, 360, 262, "feature"); playPop(); });
+  schedule(4000, () => {
+    drawArrow(stage, 340, 288, 210, 172, "scene-arrow flow-line push");
+    popText(stage, 318, 224, "3 · git push", "chip-text", "start");
+    playWhoosh();
+  });
+  schedule(4800, () => {
+    drawArrow(stage, 255, 122, 480, 122, "scene-arrow flow-line mint-stroke");
+    popText(stage, 365, 148, "4 · open a Pull Request", "success-note");
+    drawPulse(stage, 560, 106, 34);
+    playSuccess();
+  });
+  schedule(5800, () => {
+    drawArrow(stage, 545, 168, 420, 296, "scene-arrow flow-line pull");
+    popText(stage, 505, 244, "5 · fetch upstream", "chip-text", "start");
+    playWhoosh();
+  });
+  schedule(6600, () => popText(stage, 360, 396, "origin = your fork · upstream = the original", "gold-note"));
+  schedule(7200, () => fadeText(stage, 360, 424, "you never need write access to the original — that is the point", "scene-sub"));
+}
+
+function sceneTagsReleases(stage) {
+  makeSvgElement("line", { x1: 80, y1: 230, x2: 560, y2: 230, class: "rail-line" }, stage);
+  [130, 220, 310, 400, 490].forEach((x, index) => schedule(200 + index * 130, () => { drawCommitDot(stage, x, 230, ""); playTick(); }));
+  schedule(1100, () => { drawChip(stage, 170, 66, "git tag -a v1.0.0"); playPop(); });
+  schedule(1700, () => {
+    makeSvgElement("line", { x1: 220, y1: 192, x2: 220, y2: 214, class: "rail-line" }, stage);
+    drawBranchPill(stage, 220, 178, "v1.0.0", "gold");
+    drawPulse(stage, 220, 230, 22);
+    playPop();
+  });
+  schedule(2500, () => {
+    makeSvgElement("line", { x1: 400, y1: 192, x2: 400, y2: 214, class: "rail-line" }, stage);
+    drawBranchPill(stage, 400, 178, "v1.1.0", "gold");
+    drawPulse(stage, 400, 230, 22);
+    playPop();
+  });
+  schedule(3100, () => popText(stage, 310, 288, "a tag never moves — it marks one exact commit", "scene-sub"));
+  schedule(3800, () => { drawCloud(stage, 620, 92, 0.65); playPop(); });
+  schedule(4400, () => { drawChip(stage, 460, 66, "git push --tags"); playPop(); });
+  schedule(5000, () => {
+    const flyingTag = drawBranchPill(stage, 400, 178, "v1.1.0", "gold");
+    playWhoosh();
+    moveGroup(flyingTag, 400, 178, 620, 112, 800, 1, () => { drawPulse(stage, 620, 100, 26); playSuccess(); });
+  });
+  schedule(6100, () => {
+    const cardGroup = makeGroup(stage, "anim-pop");
+    makeSvgElement("rect", { x: 548, y: 150, width: 144, height: 92, rx: 10, class: "release-card" }, cardGroup);
+    drawText(cardGroup, 620, 178, "Release", "gold-note");
+    drawText(cardGroup, 620, 200, "v1.1.0", "scene-label");
+    drawText(cardGroup, 620, 224, "notes · downloads", "scene-sub");
+    playPop();
+  });
+  schedule(7000, () => popText(stage, 320, 330, "tags do not push automatically — send them on purpose", "gold-note"));
+  schedule(7600, () => fadeText(stage, 360, 424, "a GitHub release is a tag with a webpage wrapped around it", "scene-sub"));
+}
+
+Object.assign(sceneLibrary, {
+  "remote-sync": sceneRemoteSync,
+  "fork-pr": sceneForkPr,
+  "tags-releases": sceneTagsReleases
+});
+
+function sceneRebaseBasics(stage) {
+  makeSvgElement("line", { x1: 90, y1: 190, x2: 560, y2: 190, class: "rail-line" }, stage);
+  [130, 210, 290].forEach((x, index) => schedule(200 + index * 150, () => { drawCommitDot(stage, x, 190, ""); playTick(); }));
+  schedule(700, () => drawBranchPill(stage, 290, 148, "main", "orange"));
+  schedule(1000, () => makeSvgElement("path", { d: "M 210 190 C 260 190 270 104 330 104", class: "rail-line", fill: "none" }, stage));
+  let firstFeature = null;
+  let secondFeature = null;
+  let featurePill = null;
+  schedule(1300, () => { firstFeature = drawCommitDot(stage, 330, 104, "f1"); playTick(); });
+  schedule(1500, () => { secondFeature = drawCommitDot(stage, 410, 104, "f2"); playTick(); });
+  schedule(1800, () => featurePill = drawBranchPill(stage, 490, 104, "feature"));
+  schedule(2500, () => { drawChip(stage, 590, 62, "git rebase main"); playPop(); });
+  schedule(3300, () => {
+    playWhoosh();
+    firstFeature.classList.add("dim-dot");
+    secondFeature.classList.add("dim-dot");
+    const firstReplay = drawCommitDot(stage, 330, 104, "f1'");
+    moveGroup(firstReplay, 330, 104, 370, 190, 700);
+  });
+  schedule(4100, () => {
+    const secondReplay = drawCommitDot(stage, 410, 104, "f2'");
+    moveGroup(secondReplay, 410, 104, 450, 190, 700, 1, () => {
+      drawPulse(stage, 450, 190, 24);
+      playSuccess();
+    });
+    moveGroup(featurePill, 490, 104, 450, 148, 700);
+  });
+  schedule(5200, () => popText(stage, 420, 250, "same changes — brand-new commits", "gold-note"));
+  schedule(5900, () => popText(stage, 360, 310, "history now reads as one straight line", "success-note"));
+  schedule(6600, () => popText(stage, 360, 366, "golden rule: never rebase commits others already have", "danger-note"));
+  schedule(7300, () => fadeText(stage, 360, 420, "rebase replays your work on a new base instead of merging", "scene-sub"));
+}
+
+function sceneInteractiveRebase(stage) {
+  drawTerminal(stage, 110, 50, 500, 178);
+  typeLine(stage, 130, 96, "$ git rebase -i HEAD~4", 400, 24, "mono-line");
+  const todoLines = [
+    { text: "pick   a1a  add login form", kind: "output-line" },
+    { text: "reword b2b  fix tyop in navbar", kind: "gold-note" },
+    { text: "squash c3c  wip: same login work", kind: "gold-note" },
+    { text: "drop   d4d  debug logging", kind: "danger-note" }
+  ];
+  todoLines.forEach((line, index) => schedule(1600 + index * 320, () => { popText(stage, 130, 128 + index * 24, line.text, line.kind, "start"); playTick(); }));
+  makeSvgElement("line", { x1: 100, y1: 300, x2: 560, y2: 300, class: "rail-line" }, stage);
+  const railSpots = [[160, "a1a"], [260, "b2b"], [360, "c3c"], [460, "d4d"]];
+  const railDots = [];
+  railSpots.forEach(([x, label], index) => schedule(3200 + index * 150, () => { railDots.push(drawCommitDot(stage, x, 300, label)); playTick(); }));
+  schedule(4400, () => { vanishGroup(railDots[3]); playThud(); });
+  schedule(5100, () => {
+    playWhoosh();
+    moveGroup(railDots[2], 360, 300, 260, 300, 600, 1, () => {
+      vanishGroup(railDots[2]);
+      drawPulse(stage, 260, 300, 24);
+      playDrop();
+    });
+  });
+  schedule(6200, () => {
+    railDots[1].querySelector("text").textContent = "b9f";
+    drawPulse(stage, 260, 300, 22);
+    playPop();
+  });
+  schedule(6900, () => popText(stage, 360, 368, "4 messy commits → 2 clean ones", "success-note"));
+  schedule(7600, () => fadeText(stage, 360, 420, "tidy the story before the pull request — reviewers read commits", "scene-sub"));
+}
+
+function sceneCherryPick(stage) {
+  makeSvgElement("line", { x1: 90, y1: 150, x2: 560, y2: 150, class: "rail-line" }, stage);
+  makeSvgElement("line", { x1: 90, y1: 290, x2: 470, y2: 290, class: "rail-line" }, stage);
+  schedule(200, () => { drawCommitDot(stage, 140, 150, ""); drawCommitDot(stage, 230, 150, ""); drawBranchPill(stage, 230, 108, "main", "orange"); playTick(); });
+  schedule(600, () => {
+    drawCommitDot(stage, 160, 290, "");
+    drawCommitDot(stage, 360, 290, "");
+    drawBranchPill(stage, 430, 332, "feature");
+    playTick();
+  });
+  let pickedDot = null;
+  schedule(1000, () => {
+    pickedDot = drawCommitDot(stage, 260, 290, "f3c21");
+    pickedDot.querySelector("circle").classList.add("gold-stroke");
+    drawPulse(stage, 260, 290, 22);
+    popText(stage, 260, 348, "the one bugfix you need", "gold-note");
+    playPop();
+  });
+  schedule(2000, () => { drawChip(stage, 170, 62, "git switch main"); playPop(); });
+  schedule(2700, () => { drawChip(stage, 440, 62, "git cherry-pick f3c21"); playPop(); });
+  schedule(3400, () => {
+    const copyDot = drawCommitDot(stage, 260, 290, "9e77b");
+    playWhoosh();
+    moveGroup(copyDot, 260, 290, 320, 150, 800, 1, () => {
+      drawPulse(stage, 320, 150, 24);
+      playSuccess();
+    });
+  });
+  schedule(4600, () => popText(stage, 450, 200, "same change · different hash", "gold-note"));
+  schedule(5300, () => popText(stage, 360, 236, "the original stays on feature untouched", "scene-sub"));
+  schedule(6000, () => fadeText(stage, 360, 420, "cherry-pick copies one commit — merging later can duplicate it", "scene-sub"));
+}
+
+Object.assign(sceneLibrary, {
+  "rebase-basics": sceneRebaseBasics,
+  "interactive-rebase": sceneInteractiveRebase,
+  "cherry-pick": sceneCherryPick
+});
+
+function sceneReflogRescue(stage) {
+  makeSvgElement("line", { x1: 100, y1: 118, x2: 560, y2: 118, class: "rail-line" }, stage);
+  const dots = [];
+  [150, 250, 350, 450].forEach((x, index) => schedule(200 + index * 130, () => { dots.push(drawCommitDot(stage, x, 118, "")); playTick(); }));
+  let mainPill = null;
+  schedule(800, () => mainPill = drawBranchPill(stage, 450, 76, "main", "orange"));
+  schedule(1400, () => { drawChip(stage, 200, 180, "git reset --hard HEAD~2"); playThud(); });
+  schedule(2000, () => {
+    dots[2].classList.add("dim-dot");
+    dots[3].classList.add("dim-dot");
+    moveGroup(mainPill, 450, 76, 250, 76, 600);
+  });
+  schedule(2700, () => popText(stage, 470, 180, "two commits gone…?", "danger-note"));
+  schedule(3400, () => drawTerminal(stage, 110, 212, 500, 128));
+  schedule(3600, () => typeLine(stage, 130, 258, "$ git reflog", 200, 26, "mono-line"));
+  schedule(4600, () => { popText(stage, 130, 286, "1fc2a90 HEAD@{0}: reset: moving to HEAD~2", "output-line", "start"); playTick(); });
+  schedule(4900, () => { popText(stage, 130, 310, "8d4e7b1 HEAD@{1}: commit: add payments", "gold-note", "start"); playTick(); });
+  schedule(5700, () => { drawChip(stage, 210, 380, "git reset --hard HEAD@{1}"); playPop(); });
+  schedule(6400, () => {
+    dots[2].classList.remove("dim-dot");
+    dots[3].classList.remove("dim-dot");
+    moveGroup(mainPill, 250, 76, 450, 76, 600);
+    drawPulse(stage, 450, 118, 26);
+    playSuccess();
+  });
+  schedule(7100, () => popText(stage, 500, 380, "everything came back ✓", "success-note"));
+  schedule(7700, () => fadeText(stage, 360, 424, "the reflog journals every HEAD move for about 90 days", "scene-sub"));
+}
+
+function sceneBisectHunt(stage) {
+  makeSvgElement("line", { x1: 80, y1: 190, x2: 640, y2: 190, class: "rail-line" }, stage);
+  const spots = [110, 195, 280, 365, 450, 535, 620];
+  const dots = [];
+  spots.forEach((x, index) => schedule(200 + index * 110, () => {
+    const dot = drawCommitDot(stage, x, 190, "");
+    if (index > 0 && index < spots.length - 1) dot.querySelector("circle").classList.add("unknown");
+    dots.push(dot);
+    playTick();
+  }));
+  schedule(1100, () => { popText(stage, 110, 246, "good ✓", "success-note"); playPop(); });
+  schedule(1350, () => {
+    dots[6].querySelector("circle").classList.add("bad");
+    popText(stage, 620, 246, "bad ✗", "danger-note");
+    playThud();
+  });
+  schedule(2100, () => { drawChip(stage, 200, 74, "git bisect start"); playPop(); });
+  let stepLabel = null;
+  schedule(2900, () => { drawPulse(stage, 365, 190, 26); stepLabel = popText(stage, 365, 140, "test the middle", "scene-sub"); playTick(); });
+  schedule(3700, () => {
+    dots[3].querySelector("circle").classList.remove("unknown");
+    dots[3].querySelector("circle").classList.add("bad");
+    popText(stage, 365, 246, "bad ✗", "danger-note");
+    playThud();
+  });
+  schedule(4500, () => { stepLabel.remove(); drawPulse(stage, 280, 190, 26); popText(stage, 280, 140, "halve again", "scene-sub"); playTick(); });
+  schedule(5300, () => {
+    dots[2].querySelector("circle").classList.remove("unknown");
+    popText(stage, 280, 246, "good ✓", "success-note");
+    playPop();
+  });
+  schedule(6100, () => {
+    drawPulse(stage, 365, 190, 34);
+    popText(stage, 365, 300, "first bad commit found", "danger-note");
+    playSuccess();
+  });
+  schedule(6800, () => popText(stage, 360, 348, "binary search: 1,000 commits ≈ 10 tests", "gold-note"));
+  schedule(7500, () => fadeText(stage, 360, 420, "git bisect run <test> automates the whole hunt — then bisect reset", "scene-sub"));
+}
+
+function sceneWorktrees(stage) {
+  schedule(200, () => { drawFolder(stage, 360, 96, 0.8, ""); drawChip(stage, 360, 96, ".git"); playPop(); });
+  schedule(600, () => fadeText(stage, 360, 158, "one repository · one history", "scene-sub"));
+  schedule(1200, () => {
+    drawZone(stage, 55, 218, 270, 152, "main worktree");
+    makeSvgElement("line", { x1: 300, y1: 130, x2: 190, y2: 218, class: "rail-line" }, stage);
+    playTick();
+  });
+  schedule(1700, () => { drawBranchPill(stage, 120, 268, "feature"); drawFileDoc(stage, 220, 290, "app.js"); playPop(); });
+  schedule(2100, () => popText(stage, 190, 348, "your big refactor, mid-flight", "scene-sub"));
+  schedule(2900, () => { drawChip(stage, 400, 186, "git worktree add ../hotfix main"); playPop(); });
+  schedule(3700, () => {
+    drawZone(stage, 395, 218, 270, 152, "hotfix worktree");
+    makeSvgElement("line", { x1: 420, y1: 130, x2: 530, y2: 218, class: "rail-line" }, stage);
+    playWhoosh();
+  });
+  schedule(4300, () => { drawBranchPill(stage, 465, 268, "hotfix"); drawFileDoc(stage, 570, 290, "fix.js"); playPop(); });
+  schedule(4700, () => popText(stage, 530, 348, "urgent fix, clean checkout", "scene-sub"));
+  schedule(5500, () => { drawPulse(stage, 360, 96, 34); playSuccess(); });
+  schedule(6100, () => popText(stage, 360, 396, "no stash, no switching — two desks share one history", "gold-note"));
+  schedule(6800, () => fadeText(stage, 360, 424, "each worktree sits on its own branch in its own folder", "scene-sub"));
+}
+
+function sceneMultiRemote(stage) {
+  schedule(200, () => { drawLaptop(stage, 360, 330, 0.9); fadeText(stage, 360, 400, "one local repo", "scene-sub"); });
+  schedule(700, () => { drawCloud(stage, 150, 100, 0.95); fadeText(stage, 150, 166, "origin · GitHub", "scene-sub"); });
+  schedule(1200, () => { drawChip(stage, 360, 56, "git remote add backup <url>"); playPop(); });
+  schedule(1900, () => { drawCloud(stage, 570, 100, 0.95); fadeText(stage, 570, 166, "backup · GitLab", "scene-sub"); });
+  schedule(2700, () => {
+    drawArrow(stage, 300, 292, 168, 142, "scene-arrow flow-line push");
+    popText(stage, 188, 240, "git push origin main", "chip-text", "start");
+    playWhoosh();
+  });
+  schedule(3500, () => { drawPulse(stage, 150, 100, 30); playPop(); });
+  schedule(4200, () => {
+    drawArrow(stage, 420, 292, 552, 142, "scene-arrow flow-line push");
+    popText(stage, 392, 240, "git push backup main", "chip-text", "start");
+    playWhoosh();
+  });
+  schedule(5000, () => { drawPulse(stage, 570, 100, 30); playSuccess(); });
+  schedule(5800, () => popText(stage, 360, 210, "same commits, two homes", "gold-note"));
+  schedule(6500, () => fadeText(stage, 360, 424, "a remote is just a named URL — one folder can publish anywhere", "scene-sub"));
+}
+
+Object.assign(sceneLibrary, {
+  "reflog-rescue": sceneReflogRescue,
+  "bisect-hunt": sceneBisectHunt,
+  "worktrees": sceneWorktrees,
+  "multi-remote": sceneMultiRemote
+});
+
+function sceneHistoryRewrite(stage) {
+  schedule(200, () => { drawCloud(stage, 605, 70, 0.75); fadeText(stage, 610, 134, "origin", "scene-sub"); });
+  schedule(600, () => { drawGhostCommit(stage, 470, 104, "a1a"); drawGhostCommit(stage, 522, 132, "c3c"); });
+  schedule(1100, () => {
+    makeSvgElement("line", { x1: 100, y1: 230, x2: 420, y2: 230, class: "rail-line" }, stage);
+    drawCommitDot(stage, 150, 230, "a1a");
+    drawCommitDot(stage, 250, 230, "b9f");
+    drawCommitDot(stage, 350, 230, "e2d");
+    playPop();
+  });
+  schedule(1700, () => popText(stage, 250, 290, "you cleaned history — hashes changed", "gold-note"));
+  schedule(2500, () => { drawChip(stage, 150, 96, "git push"); playPop(); });
+  schedule(3200, () => { popText(stage, 300, 96, "! [rejected] — histories disagree", "danger-note", "start"); playThud(); });
+  schedule(4200, () => { drawChip(stage, 210, 340, "git push --force-with-lease"); playPop(); });
+  schedule(5000, () => {
+    makeSvgElement("rect", { x: 442, y: 184, width: 176, height: 58, rx: 12, class: "shield-box" }, stage);
+    popText(stage, 530, 208, "lease check:", "gold-note");
+    popText(stage, 530, 228, "nobody pushed meanwhile ✓", "success-note");
+    playTick();
+  });
+  schedule(6000, () => {
+    playWhoosh();
+    drawPulse(stage, 605, 70, 32);
+    popText(stage, 470, 340, "remote updated safely ✓", "success-note", "start");
+    playSuccess();
+  });
+  schedule(6800, () => popText(stage, 360, 388, "plain --force overwrites blindly — it can erase a teammate's push", "danger-note"));
+  schedule(7500, () => fadeText(stage, 360, 424, "rewrite only branches that are yours alone — and always lease", "scene-sub"));
+}
+
+function sceneDetectiveLog(stage) {
+  drawTerminal(stage, 90, 50, 540, 210);
+  typeLine(stage, 110, 96, "$ git blame checkout.js", 400, 22, "mono-line");
+  const blameRows = [
+    "9f1c3aa (mira 2026-05-02)  function applyCoupon(total) {",
+    "4b8e2d1 (sam  2026-03-11)    const rate = taxFor(region);",
+    "9f1c3aa (mira 2026-05-02)    return total - discount;"
+  ];
+  blameRows.forEach((row, index) => schedule(1700 + index * 320, () => { popText(stage, 110, 126 + index * 22, row, "output-line", "start"); playTick(); }));
+  schedule(3100, () => typeLine(stage, 110, 208, '$ git log -S "applyCoupon"', 200, 22, "mono-line"));
+  schedule(4400, () => { popText(stage, 110, 236, "commit 9f1c3aa — add coupon logic", "gold-note", "start"); playPop(); });
+  schedule(5200, () => {
+    makeSvgElement("line", { x1: 160, y1: 320, x2: 560, y2: 320, class: "rail-line" }, stage);
+    drawCommitDot(stage, 220, 320, "");
+    drawCommitDot(stage, 360, 320, "9f1c3aa");
+    drawCommitDot(stage, 500, 320, "");
+    playTick();
+  });
+  schedule(5900, () => {
+    const culprit = stage.querySelectorAll(".commit-dot");
+    culprit[1].classList.add("gold-stroke");
+    drawPulse(stage, 360, 320, 26);
+    popText(stage, 360, 378, "blame names the commit · -S finds where code was born", "gold-note");
+    playPop();
+  });
+  schedule(6800, () => fadeText(stage, 360, 420, "detective tools read history — no rewriting required", "scene-sub"));
+}
+
+function sceneGitHooks(stage) {
+  schedule(200, () => {
+    makeSvgElement("rect", { x: 428, y: 108, width: 26, height: 214, rx: 13, class: "shield-box" }, stage);
+    popText(stage, 441, 90, "pre-commit hook", "chip-text");
+    playPop();
+  });
+  schedule(600, () => fadeText(stage, 441, 344, "runs your tests & linter", "scene-sub"));
+  schedule(1200, () => { drawChip(stage, 150, 66, "git commit"); playPop(); });
+  let badDoc = null;
+  schedule(1800, () => { badDoc = drawFileDoc(stage, 90, 215, "broken.test.js"); playPop(); });
+  schedule(2400, () => {
+    playWhoosh();
+    moveGroup(badDoc, 90, 215, 392, 215, 700, 1, () => {
+      badDoc.querySelector(".file-shape").classList.add("blocked");
+      popText(stage, 300, 160, "tests failed — commit refused", "danger-note");
+      playThud();
+      moveGroup(badDoc, 392, 215, 392, 360, 500, 1, () => vanishGroup(badDoc));
+    });
+  });
+  let goodDoc = null;
+  schedule(4600, () => { goodDoc = drawFileDoc(stage, 90, 215, "fixed ✓"); goodDoc.querySelector(".file-shape").classList.add("saved"); playPop(); });
+  schedule(5200, () => {
+    playWhoosh();
+    moveGroup(goodDoc, 90, 215, 560, 215, 900, 1, () => {
+      vanishGroup(goodDoc);
+      drawCommitDot(stage, 590, 215, "clean");
+      drawPulse(stage, 590, 215, 26);
+      playSuccess();
+    });
+  });
+  schedule(6600, () => popText(stage, 360, 396, "the gate runs on every commit — it never gets tired or sloppy", "gold-note"));
+  schedule(7300, () => fadeText(stage, 360, 424, "hooks live in .git/hooks and are not committed — share them with a tool", "scene-sub"));
+}
+
+Object.assign(sceneLibrary, {
+  "history-rewrite": sceneHistoryRewrite,
+  "detective-log": sceneDetectiveLog,
+  "git-hooks": sceneGitHooks
+});
+
+const beginnerLessons = [
+  {
+    id: "git-vs-github",
+    kicker: "Lesson 1",
+    title: "Git vs GitHub",
+    reading: [
+      "<strong>Git</strong> is a version control system that runs entirely on your computer. It tracks every change you make to your code, lets you roll back to any previous state, and works completely offline.",
+      "<strong>GitHub</strong> is a cloud platform that hosts your Git repositories online. It adds collaboration features — pull requests, issues, and Actions — on top of Git's core tracking. Git is the tool; GitHub is the service.",
+      "Think of Git as your local save-game system and GitHub as the cloud backup where your team can also see and contribute to your progress."
+    ],
+    commands: [],
+    sceneCaption: "Git lives on your laptop. GitHub lives in the cloud.",
+    tip: "You can use Git without GitHub (local only), but you can't use GitHub without Git."
+  },
+  {
+    id: "install-setup",
+    kicker: "Lesson 2",
+    title: "Install & First Config",
+    reading: [
+      "Install Git from <strong>git-scm.com/downloads</strong> on Windows. On macOS run <code>brew install git</code>; on Ubuntu/Debian run <code>sudo apt install git</code>. Confirm it worked with <code>git --version</code>.",
+      "After installing, tell Git who you are. Every commit you make will be signed with this name and email — it shows up in the project history forever, so use real info.",
+      "Setting <code>init.defaultBranch main</code> makes every new repo start on a branch called <strong>main</strong> instead of the old default <strong>master</strong>, matching GitHub's modern default."
+    ],
+    commands: [
+      { command: "git config --global user.name \"Your Name\"", meaning: "Set your display name on all commits" },
+      { command: "git config --global user.email \"you@email.com\"", meaning: "Set your email on all commits" },
+      { command: "git config --global init.defaultBranch main", meaning: "Make 'main' the default branch name" },
+      { command: "git config --list", meaning: "Review all your saved Git settings" }
+    ],
+    sceneCaption: "Run these once — Git remembers them globally.",
+    tip: "Run git config --list to verify your settings anytime. The --global flag saves to ~/.gitconfig on your machine."
+  },
+  {
+    id: "init-clone",
+    kicker: "Lesson 3",
+    title: "Start a Repo",
+    reading: [
+      "<code>git init</code> turns any existing folder into a Git repo by creating a hidden <strong>.git</strong> directory inside it. Use this when you already have a project and want to start tracking it.",
+      "<code>git clone &lt;url&gt;</code> downloads a complete copy of a remote repo — all files, all history — into a new folder on your machine. Use this when you want to work on something that already exists on GitHub.",
+      "<strong>Never run git init inside a folder you just cloned.</strong> Clone already creates a full repo. Running init again creates a nested repo which causes confusing errors."
+    ],
+    commands: [
+      { command: "git init", meaning: "Turn the current folder into a Git repo" },
+      { command: "git clone https://github.com/user/repo.git", meaning: "Download a repo from GitHub to your machine" },
+      { command: "git clone https://github.com/user/repo.git my-folder", meaning: "Clone into a custom folder name" }
+    ],
+    sceneCaption: "init = start fresh. clone = copy from GitHub.",
+    tip: "After cloning, cd into the folder before running any other git commands."
+  },
+  {
+    id: "add-commit-push",
+    kicker: "Lesson 4",
+    title: "Add → Commit → Push",
+    reading: [
+      "This is the core Git workflow. <strong>Working directory</strong> is where you edit files freely. <code>git add</code> moves changes to the <strong>staging area</strong> — a holding zone where you decide exactly what goes into your next snapshot.",
+      "<code>git commit</code> permanently saves the staged snapshot to your <strong>local repository</strong> with a message describing what changed. Each commit gets a unique hash like <code>a1f9c2e</code>.",
+      "<code>git push</code> uploads your local commits to GitHub. For a brand new repo, use <code>git push -u origin main</code> once to link the branches — after that, plain <code>git push</code> works."
+    ],
+    commands: [
+      { command: "git add .", meaning: "Stage all changed files in the current folder" },
+      { command: "git add filename.py", meaning: "Stage one specific file" },
+      { command: "git commit -m \"your message\"", meaning: "Save staged changes as a named snapshot" },
+      { command: "git remote add origin https://github.com/user/repo.git", meaning: "Link your local repo to a GitHub repo" },
+      { command: "git branch -M main", meaning: "Rename the current branch to main" },
+      { command: "git push -u origin main", meaning: "Push + set GitHub as the upstream (first time)" },
+      { command: "git push", meaning: "Push new commits after the first push" }
+    ],
+    sceneCaption: "Stage → save locally → upload to GitHub.",
+    tip: "Write commit messages like a command: 'Add login form' not 'added stuff'. Future you will thank current you."
+  },
+  {
+    id: "status-log",
+    kicker: "Lesson 5",
+    title: "Status & Log",
+    reading: [
+      "<code>git status</code> shows the current state of your working directory and staging area. Files appear as <strong>untracked</strong> (new, not yet added), <strong>modified</strong> (changed since last commit), or <strong>staged</strong> (ready to commit).",
+      "<code>git log</code> shows the full commit history with author, date, and message. The <code>--oneline</code> flag gives a compact view — one commit per line — perfect for a quick overview.",
+      "Run these two commands constantly. They're free read-only operations that tell you exactly where you are. No Git session should start without checking status first."
+    ],
+    commands: [
+      { command: "git status", meaning: "Show what's changed, staged, or untracked" },
+      { command: "git log", meaning: "Show full commit history" },
+      { command: "git log --oneline", meaning: "Show compact one-line commit history" },
+      { command: "git log --oneline -5", meaning: "Show only the last 5 commits" }
+    ],
+    sceneCaption: "git status = now. git log = history.",
+    tip: "git log --oneline --graph shows branch merges visually in the terminal — useful once you start branching."
+  },
+  {
+    id: "gitignore",
+    kicker: "Lesson 6",
+    title: ".gitignore",
+    reading: [
+      "A <strong>.gitignore</strong> file tells Git which files and folders to never track. Add it to the root of your project. Each line is a pattern — <code>node_modules/</code> ignores the whole folder, <code>*.log</code> ignores all log files.",
+      "Common entries: <code>node_modules/</code> (JavaScript deps), <code>.env</code> (secret keys — never commit these!), <code>*.log</code> (log files), <code>dist/</code> or <code>build/</code> (generated output).",
+      "If you already committed a file before adding it to .gitignore, Git will keep tracking it. Fix this with <code>git rm -r --cached &lt;file&gt;</code> to un-track it without deleting it from disk, then commit the change."
+    ],
+    commands: [
+      { command: "# in .gitignore file:", meaning: "" },
+      { command: "node_modules/", meaning: "Ignore the entire node_modules folder" },
+      { command: ".env", meaning: "Ignore environment/secrets file" },
+      { command: "*.log", meaning: "Ignore all files ending in .log" },
+      { command: "dist/", meaning: "Ignore build output folder" },
+      { command: "git rm -r --cached node_modules/", meaning: "Un-track an already-committed file/folder" }
+    ],
+    sceneCaption: ".gitignore keeps secrets and noise out of your repo.",
+    tip: "GitHub provides language-specific .gitignore templates when you create a new repo. Use them — they cover 95% of common cases."
+  },
+  {
+    id: "remove-git",
+    kicker: "Lesson 7",
+    title: "Remove Git History",
+    reading: [
+      "Git tracks your project through the hidden <strong>.git</strong> folder in your project root. Delete this folder and Git completely forgets the repo — all history, all commits, all branches. Your actual files stay safe.",
+      "On Mac/Linux: <code>rm -rf .git</code>. On Windows Command Prompt: <code>rmdir /s /q .git</code>. On Windows PowerShell: <code>Remove-Item -Recurse -Force .git</code>.",
+      "<strong>This is irreversible locally.</strong> Once .git is gone, you cannot recover the commit history from your machine. If the repo was pushed to GitHub, the remote still has all the history — you'd need to delete it from GitHub Settings too."
+    ],
+    commands: [
+      { command: "rm -rf .git", meaning: "Delete all Git history (Mac/Linux) — irreversible" },
+      { command: "rmdir /s /q .git", meaning: "Delete all Git history (Windows CMD)" },
+      { command: "Remove-Item -Recurse -Force .git", meaning: "Delete all Git history (Windows PowerShell)" },
+      { command: "git init", meaning: "Start fresh after removing .git" }
+    ],
+    sceneCaption: "Delete .git = erase history. Your files stay.",
+    tip: "Use this when you accidentally git-initted the wrong folder, or want to restart clean before pushing to GitHub for the first time."
+  },
+  {
+    id: "github-auth",
+    kicker: "Lesson 8",
+    title: "GitHub Authentication",
+    reading: [
+      "GitHub stopped accepting passwords for Git operations in August 2021. You now authenticate via <strong>Personal Access Token (PAT)</strong> over HTTPS, or an <strong>SSH key</strong>. Both are free and take under 5 minutes to set up.",
+      "For <strong>PAT</strong>: go to GitHub → Settings → Developer settings → Personal access tokens → Generate new token. Select repo scope, copy the token. Use it as your password when Git asks. Store it in your OS credential manager so you don't retype it.",
+      "For <strong>SSH</strong>: generate a key pair with <code>ssh-keygen -t ed25519 -C \"you@email.com\"</code>, then copy the public key with <code>cat ~/.ssh/id_ed25519.pub</code> and paste it in GitHub → Settings → SSH and GPG keys. Test with <code>ssh -T git@github.com</code>."
+    ],
+    commands: [
+      { command: "ssh-keygen -t ed25519 -C \"you@email.com\"", meaning: "Generate a new SSH key pair" },
+      { command: "cat ~/.ssh/id_ed25519.pub", meaning: "Print your public key (paste this into GitHub)" },
+      { command: "ssh -T git@github.com", meaning: "Test if SSH auth to GitHub is working" },
+      { command: "git remote set-url origin git@github.com:user/repo.git", meaning: "Switch a repo from HTTPS to SSH remote URL" }
+    ],
+    sceneCaption: "Token or SSH key — pick one, never type your password.",
+    tip: "SSH is easier long-term (no token expiry). PAT is simpler to set up quickly. Either works fine."
+  }
+];
+
+const intermediateLessons = [
+  {
+    id: "branch-basics",
+    kicker: "Lesson 1",
+    title: "What a Branch Really Is",
+    reading: [
+      "A branch is <strong>not a copy of your files</strong>. It is a tiny movable pointer — a name tag attached to one commit. When you commit on a branch, the tag slides forward to the new commit. That's the whole trick, which is why creating a branch is instant and costs nothing.",
+      "<strong>HEAD</strong> is Git's note about which branch you are currently standing on. <code>git switch -c feature</code> creates a new tag on your current commit and moves HEAD onto it. From then on, your commits move <code>feature</code> forward while <code>main</code> stays exactly where it was.",
+      "The modern command is <code>git switch</code>. You'll still see <code>git checkout -b</code> everywhere in older tutorials — it does the same thing and still works, but <code>switch</code> exists because <code>checkout</code> was overloaded with too many unrelated jobs."
+    ],
+    commands: [
+      { command: "git branch", meaning: "List local branches (* marks the one you're on)" },
+      { command: "git branch -a", meaning: "List local and remote-tracking branches" },
+      { command: "git switch -c feature-login", meaning: "Create a branch and move onto it" },
+      { command: "git switch main", meaning: "Move back onto main" },
+      { command: "git checkout -b feature-login", meaning: "Older equivalent of switch -c — still works" }
+    ],
+    sceneCaption: "Branches are pointers. Commits are the real objects.",
+    tip: "Branch early and often — a branch is free. Name it after the change: feature-login, fix-navbar, not 'stuff' or 'test2'."
+  },
+  {
+    id: "merge-flow",
+    kicker: "Lesson 2",
+    title: "Merging Branches",
+    reading: [
+      "Merging brings one branch's commits into another. First rule: <strong>stand on the branch you want the changes to land in</strong>. To merge <code>feature</code> into <code>main</code>, switch to <code>main</code> first, then run <code>git merge feature</code>.",
+      "If <code>main</code> hasn't moved since you branched, Git does a <strong>fast-forward</strong>: it simply slides the <code>main</code> pointer up to your feature's latest commit. No new commit, nothing to resolve — the history stays a straight line.",
+      "If <strong>both</strong> branches gained commits, Git creates a <strong>merge commit</strong> — a special commit with two parents that ties the histories together. <code>--no-ff</code> forces a merge commit even when a fast-forward was possible, which some teams prefer so every feature stays visible as a bump in history."
+    ],
+    commands: [
+      { command: "git switch main", meaning: "Stand on the branch that will RECEIVE the changes" },
+      { command: "git merge feature", meaning: "Bring feature's commits into main" },
+      { command: "git merge --no-ff feature", meaning: "Force a merge commit even if fast-forward is possible" },
+      { command: "git branch -d feature", meaning: "Delete the branch label once it's merged" }
+    ],
+    sceneCaption: "Fast-forward slides a pointer. A real merge ties two histories.",
+    tip: "Deleting a merged branch deletes nothing — the commits are already in main. The -d flag even refuses to run if they aren't."
+  },
+  {
+    id: "merge-conflicts",
+    kicker: "Lesson 3",
+    title: "When Merges Collide",
+    reading: [
+      "A conflict happens when <strong>the same lines of the same file</strong> changed on both branches. Git merges everything else automatically — it only stops when it would have to guess which version you meant. Stopping is a feature, not a failure.",
+      "Git writes both versions into the file between markers: your side sits under <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code>, the incoming side above <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature</code>, separated by <code>=======</code>. The file is now plain text waiting for a human decision.",
+      "The resolve loop: open each conflicted file, edit it to the final version you actually want (delete the markers!), then <code>git add</code> it to say \"resolved\", and <code>git commit</code> to complete the merge. If you panic, <code>git merge --abort</code> rewinds to the moment before you started."
+    ],
+    commands: [
+      { command: "git status", meaning: "See exactly which files are conflicted" },
+      { command: "git diff", meaning: "Show the conflicting regions in detail" },
+      { command: "git add resolved-file.js", meaning: "Mark one file as resolved" },
+      { command: "git commit", meaning: "Finish the merge (Git pre-fills the message)" },
+      { command: "git merge --abort", meaning: "Cancel the whole merge and return to the pre-merge state" }
+    ],
+    sceneCaption: "Same lines, two versions — Git asks you to choose.",
+    tip: "Search the whole project for <<<<<<< before committing a resolution. A leftover marker ships as real code and breaks the build."
+  },
+  {
+    id: "diff-inspect",
+    kicker: "Lesson 4",
+    title: "Reading Changes",
+    reading: [
+      "<code>git diff</code> answers one question three ways, depending on which two snapshots you compare. Plain <code>git diff</code> compares your <strong>working directory against the staging area</strong> — the edits you haven't staged yet.",
+      "<code>git diff --staged</code> compares the <strong>staging area against the last commit</strong> — exactly what would go into a commit if you ran <code>git commit</code> right now. This is the one to read before every commit. <code>git diff main..feature</code> compares two <strong>branches</strong>, showing everything feature would bring to main.",
+      "In the output, lines starting with <code>-</code> (shown red) are being removed and lines starting with <code>+</code> (shown green) are being added. A changed line appears as a remove-plus-add pair. <code>--stat</code> skips the lines and just shows which files changed and by how much."
+    ],
+    commands: [
+      { command: "git diff", meaning: "Working directory vs staging — unstaged edits" },
+      { command: "git diff --staged", meaning: "Staging vs last commit — what the next commit contains" },
+      { command: "git diff main..feature", meaning: "Everything feature has that main doesn't" },
+      { command: "git diff --stat", meaning: "Summary: files changed and line counts only" }
+    ],
+    sceneCaption: "Three comparisons, one command — the flags pick the pair.",
+    tip: "Alias it: git config --global alias.ds 'diff --staged'. You'll read staged diffs a dozen times a day once it costs 5 keystrokes."
+  },
+  {
+    id: "stash-wip",
+    kicker: "Lesson 5",
+    title: "Parking Unfinished Work",
+    reading: [
+      "You're mid-change, nothing is commit-ready, and you suddenly need to switch branches. <code>git stash</code> sweeps your uncommitted changes onto a <strong>temporary shelf</strong> and leaves the working directory clean, so you can switch, fix, and come back.",
+      "The shelf is a <strong>stack</strong>: each stash lands on top as <code>stash@{0}</code> and pushes older ones down. <code>git stash pop</code> takes the top entry off and re-applies it. <code>apply</code> re-applies but leaves the copy on the shelf — useful if you want the same changes on two branches.",
+      "Plain <code>stash</code> ignores untracked (brand-new) files — <code>-u</code> includes them. Stashes are easy to forget and hard to identify a week later, so treat the shelf as a parking spot, not storage: pop it the same day, and use a real branch for anything bigger."
+    ],
+    commands: [
+      { command: "git stash", meaning: "Shelve tracked changes; working directory goes clean" },
+      { command: "git stash -u", meaning: "Shelve untracked (new) files too" },
+      { command: "git stash list", meaning: "See everything on the shelf" },
+      { command: "git stash pop", meaning: "Re-apply the newest stash and remove it from the shelf" },
+      { command: "git stash apply", meaning: "Re-apply but keep the copy on the shelf" },
+      { command: "git stash drop", meaning: "Throw the newest stash away" }
+    ],
+    sceneCaption: "Shelve the mess, switch cleanly, take it back down.",
+    tip: "Before stashing, run git stash push -m \"wip: login form\" — a named stash is findable next week; stash@{3} is a mystery."
+  },
+  {
+    id: "undo-work",
+    kicker: "Lesson 6",
+    title: "reset vs revert vs restore",
+    reading: [
+      "The most-confused trio in Git, untangled by what each one touches. <code>git restore file.js</code> throws away <strong>uncommitted</strong> edits to a file, putting it back to the last committed version. Nothing in history changes — but the discarded edits are gone for good.",
+      "<code>git reset</code> moves your <strong>branch pointer backwards</strong>, erasing commits from the branch. <code>--soft</code> keeps those changes staged, <code>--mixed</code> (the default) keeps them as unstaged edits, and <code>--hard</code> destroys them completely. Reset rewrites history, so it belongs on commits <strong>only you</strong> have seen.",
+      "<code>git revert &lt;hash&gt;</code> is the opposite philosophy: it creates a <strong>new commit</strong> that applies the inverse of an old one. History grows instead of shrinking, nothing anyone pulled ever disappears — which is why revert is the only safe undo on a shared branch."
+    ],
+    commands: [
+      { command: "git restore file.js", meaning: "Discard uncommitted edits to one file" },
+      { command: "git reset --soft HEAD~1", meaning: "Un-commit the last commit; keep changes staged" },
+      { command: "git reset --mixed HEAD~1", meaning: "Un-commit; keep changes as unstaged edits (default)" },
+      { command: "git reset --hard HEAD~1", meaning: "Erase the last commit AND its changes — destructive" },
+      { command: "git revert a1b2c3d", meaning: "New commit that undoes that commit — safe when shared" }
+    ],
+    sceneCaption: "restore = file. reset = pointer. revert = new commit.",
+    tip: "Never reset --hard or force-push a branch other people have pulled — their repos still contain the commits you erased, and the mess lands on everyone. On shared branches, revert. Always."
+  },
+  {
+    id: "amend-fix",
+    kicker: "Lesson 7",
+    title: "Fixing the Last Commit",
+    reading: [
+      "Typo in the commit message? Forgot to include a file? <code>git commit --amend</code> <strong>replaces</strong> the last commit instead of stacking a new one on top. Stage whatever was missing, amend, and the commit is rebuilt with the extra changes and/or the new message.",
+      "An amended commit is a <strong>different commit</strong> — the content changed, so the hash changes too. Locally that's invisible and harmless. But if you had already pushed, GitHub still has the old commit, and teammates who pulled it are now holding history that yours contradicts.",
+      "So the rule is simple: amend freely <strong>before</strong> pushing, almost never after. (Renaming things is friendlier: <code>git branch -m better-name</code> renames the current branch without touching any commits.)"
+    ],
+    commands: [
+      { command: "git commit --amend -m \"better message\"", meaning: "Replace the last commit with a corrected message" },
+      { command: "git commit --amend --no-edit", meaning: "Add newly staged files to the last commit, keep its message" },
+      { command: "git branch -m new-name", meaning: "Rename the current branch" }
+    ],
+    sceneCaption: "Amend rebuilds the last commit — same spot, new hash.",
+    tip: "Forgot a file? git add it, then git commit --amend --no-edit. Two commands, and the commit looks like you never forgot."
+  },
+  {
+    id: "remote-sync",
+    kicker: "Lesson 8",
+    title: "fetch, pull & Remote Branches",
+    reading: [
+      "<code>git fetch</code> downloads everything new from the remote but <strong>touches none of your files</strong>. The new commits land on remote-tracking branches like <code>origin/main</code> — a read-only bookmark of where the remote was, sitting beside your work. Fetch is always safe; run it as often as you like.",
+      "<code>git pull</code> is simply <strong>fetch + merge</strong>: download, then merge <code>origin/main</code> into your <code>main</code>. That merge can conflict like any other, which is why pull deserves slightly more respect than fetch.",
+      "The first push of a new branch needs <code>-u</code> (<code>--set-upstream</code>): it creates the branch on the remote <strong>and</strong> links yours to it, so plain <code>git push</code> and <code>git pull</code> know where to go from then on. A branch lives in two places, so deleting it fully takes two commands — one for the remote, one for local."
+    ],
+    commands: [
+      { command: "git fetch", meaning: "Download remote news; change nothing of yours" },
+      { command: "git pull", meaning: "fetch + merge into your current branch" },
+      { command: "git push -u origin feature", meaning: "Publish a new branch and set up tracking" },
+      { command: "git branch -vv", meaning: "Show which remote branch each local branch tracks" },
+      { command: "git push origin --delete feature", meaning: "Delete the branch on the remote" },
+      { command: "git branch -d feature", meaning: "Delete your local copy" }
+    ],
+    sceneCaption: "fetch looks. pull merges. -u wires up the connection.",
+    tip: "Unsure what pull will bring? git fetch, then git log main..origin/main to preview the incoming commits before merging them."
+  },
+  {
+    id: "fork-pr",
+    kicker: "Lesson 9",
+    title: "Fork & Pull Request Workflow",
+    reading: [
+      "You can't push to a repo you don't own — and that's by design. The open-source answer is the <strong>fork</strong>: your own full copy of the repo on GitHub, which you <em>can</em> push to. Click Fork on GitHub, then <code>git clone</code> <strong>your fork's</strong> URL, not the original's.",
+      "Convention names the remotes: <code>origin</code> is your fork (clone set that up already), and you add the original as <code>upstream</code>. Make a branch, commit, and push it to <code>origin</code> — then GitHub offers to open a <strong>Pull Request</strong>: your branch proposed for merging into the original, where maintainers review, comment, and merge.",
+      "While your PR waits, the original keeps moving. Stay current by fetching <code>upstream</code> and merging <code>upstream/main</code> into your work — the same fetch-and-merge you already know, just aimed at the original repo."
+    ],
+    commands: [
+      { command: "git clone https://github.com/YOU/project.git", meaning: "Clone YOUR fork — this becomes origin" },
+      { command: "git remote add upstream https://github.com/ORIGINAL/project.git", meaning: "Add the original repo as upstream" },
+      { command: "git remote -v", meaning: "Check both remotes are wired correctly" },
+      { command: "git fetch upstream", meaning: "Download the original repo's latest commits" },
+      { command: "git merge upstream/main", meaning: "Bring the original's progress into your branch" },
+      { command: "git push origin feature", meaning: "Push your branch to your fork, ready for a PR" }
+    ],
+    sceneCaption: "Fork → clone → branch → push → Pull Request → stay synced.",
+    tip: "Never work on your fork's main — keep it a clean mirror of upstream and do everything on branches. Your future PRs will thank you."
+  },
+  {
+    id: "tags-releases",
+    kicker: "Lesson 10",
+    title: "Tags & Releases",
+    reading: [
+      "A tag is a <strong>permanent label on one exact commit</strong> — unlike a branch, it never moves. Teams tag the commits that matter: version numbers like <code>v1.0.0</code>, the build that shipped, the state you might need to rebuild someday.",
+      "A <strong>lightweight</strong> tag (<code>git tag v1.0.0</code>) is just the name. An <strong>annotated</strong> tag (<code>-a</code>) is a full object carrying the tagger, date, and a message — use annotated for anything public or permanent.",
+      "Tags <strong>do not push automatically</strong> — a plain <code>git push</code> sends commits only. Push one tag by name, or all of them with <code>--tags</code>. On GitHub, a <strong>release</strong> is built on top of a tag: the same commit plus release notes and downloadable assets, on its own page."
+    ],
+    commands: [
+      { command: "git tag", meaning: "List all tags" },
+      { command: "git tag v1.0.0", meaning: "Lightweight tag on the current commit" },
+      { command: "git tag -a v1.0.0 -m \"First release\"", meaning: "Annotated tag with author, date, and message" },
+      { command: "git push origin v1.0.0", meaning: "Push one tag to GitHub" },
+      { command: "git push --tags", meaning: "Push every tag you have" },
+      { command: "git show v1.0.0", meaning: "Show the tag and the commit it points to" }
+    ],
+    sceneCaption: "Tags pin a commit forever. Releases dress the tag up.",
+    tip: "Stick to semantic versioning — vMAJOR.MINOR.PATCH like v2.1.3 — and always prefix with v. Tools and humans both expect it."
+  }
+];
+
+const professionalLessons = [
+  {
+    id: "rebase-basics",
+    kicker: "Lesson 1",
+    title: "Rebase vs Merge",
+    reading: [
+      "Merge ties two histories together with a knot. <strong>Rebase re-writes yours instead</strong>: <code>git rebase main</code> lifts your branch's commits off their old starting point and replays them, one by one, on top of main's latest commit. The result reads as if you had started your work five minutes ago on the newest code.",
+      "The replayed commits are <strong>new commits</strong> — same changes, new parents, new hashes. The old ones are abandoned (the reflog still knows them). If a replayed commit conflicts, Git pauses; fix the file, <code>git add</code> it, and <code>git rebase --continue</code> — or bail out entirely with <code>--abort</code>.",
+      "The <strong>golden rule</strong>: rebase is for commits that exist only on your machine. The moment a commit has been pushed and pulled by someone else, rebasing it forks reality — their history and yours disagree about the same work. Merge shared branches; rebase private ones."
+    ],
+    commands: [
+      { command: "git switch feature", meaning: "Stand on the branch being replayed" },
+      { command: "git rebase main", meaning: "Replay this branch's commits onto the tip of main" },
+      { command: "git rebase --continue", meaning: "Resume after resolving a conflict mid-replay" },
+      { command: "git rebase --abort", meaning: "Undo the whole rebase, back to where you started" }
+    ],
+    sceneCaption: "Lift, replay, straight line — at the price of new hashes.",
+    tip: "Team recipe: rebase your feature branch onto main to stay current, then merge it into main. Linear where it helps, honest where it counts."
+  },
+  {
+    id: "interactive-rebase",
+    kicker: "Lesson 2",
+    title: "Interactive Rebase",
+    reading: [
+      "<code>git rebase -i HEAD~4</code> opens your last four commits as an editable <strong>to-do list</strong>, oldest first. Each line starts with a verb, and changing the verb changes history: this is how professionals turn a messy working trail into commits a reviewer can actually read.",
+      "The verbs that matter: <code>pick</code> keeps a commit as-is, <code>reword</code> stops to let you rewrite its message, <code>squash</code> melts it into the commit above (messages combine), <code>fixup</code> does the same but discards its message, <code>drop</code> (or deleting the line) removes it entirely. You can also reorder lines to reorder commits.",
+      "Save and close the file, and Git performs your edits like a script. It is a rebase, so everything from Lesson 1 applies — new hashes, conflicts pause for <code>--continue</code>, and it belongs on unpushed work."
+    ],
+    commands: [
+      { command: "git rebase -i HEAD~4", meaning: "Edit the last 4 commits as a to-do list" },
+      { command: "# verbs in the todo file:", meaning: "" },
+      { command: "pick", meaning: "Keep the commit unchanged" },
+      { command: "reword", meaning: "Keep it, but rewrite the message" },
+      { command: "squash", meaning: "Melt into the commit above, combining messages" },
+      { command: "fixup", meaning: "Melt into the commit above, discarding this message" },
+      { command: "drop", meaning: "Delete the commit entirely" },
+      { command: "git rebase --continue", meaning: "Resume after any pause or conflict" }
+    ],
+    sceneCaption: "Your last N commits become an editable script.",
+    tip: "Commit as messily as you like while working — wip, typo, actually fix it. One interactive rebase before the PR erases the evidence."
+  },
+  {
+    id: "cherry-pick",
+    kicker: "Lesson 3",
+    title: "Cherry-pick",
+    reading: [
+      "Sometimes you need <strong>one commit</strong>, not a whole branch — the bugfix sitting mid-way through a half-finished feature branch, needed on main today. <code>git cherry-pick &lt;hash&gt;</code> copies that single commit onto the branch you are standing on.",
+      "Like rebase, it is a replay: the copy has the same changes but a <strong>new hash</strong>. The original stays where it was. That means if the source branch is fully merged later, the same change can arrive twice — usually harmless (Git notices identical changes), occasionally a conflict.",
+      "The classic professional use is <strong>backporting</strong>: a fix lands on main, and you cherry-pick it onto the release branch that customers are running. The <code>-x</code> flag appends \"(cherry picked from commit …)\" to the message, leaving a paper trail."
+    ],
+    commands: [
+      { command: "git log --oneline feature", meaning: "Find the hash of the commit you want" },
+      { command: "git switch main", meaning: "Stand where the copy should land" },
+      { command: "git cherry-pick f3c21ab", meaning: "Copy that one commit here" },
+      { command: "git cherry-pick -x f3c21ab", meaning: "Copy it and record where it came from" },
+      { command: "git cherry-pick --abort", meaning: "Cancel a conflicted cherry-pick" }
+    ],
+    sceneCaption: "One commit, copied across — original left in place.",
+    tip: "Reaching for cherry-pick often? That's usually a sign branches are living too long. Small branches merged quickly rarely need it."
+  },
+  {
+    id: "reflog-rescue",
+    kicker: "Lesson 4",
+    title: "Reflog Rescues",
+    reading: [
+      "Here is the secret that turns Git panic into calm: <strong>commits are almost never actually lost</strong>. The reflog is Git's private journal of every place HEAD has been — every commit, reset, rebase, merge, and switch — kept for roughly 90 days, even for commits nothing points to anymore.",
+      "Ran <code>reset --hard</code> on the wrong branch? Deleted a branch that wasn't merged? <code>git reflog</code> shows the trail: each line is a hash plus what moved HEAD there. Find the entry from <em>before</em> the mistake, and <code>git reset --hard HEAD@{n}</code> puts everything back.",
+      "If you'd rather not move your current branch, <code>git branch rescue &lt;hash&gt;</code> plants a new branch on the lost commit — recovered without touching anything else. The only truly unrecoverable things are changes that were <strong>never committed</strong>: the reflog can only journal what Git was told about."
+    ],
+    commands: [
+      { command: "git reflog", meaning: "Show everywhere HEAD has been, newest first" },
+      { command: "git reset --hard HEAD@{1}", meaning: "Jump back to where HEAD was one move ago" },
+      { command: "git branch rescue 8d4e7b1", meaning: "Plant a branch on a lost commit to recover it" },
+      { command: "git reflog show feature", meaning: "The journal for one specific branch" }
+    ],
+    sceneCaption: "Git keeps a diary — the 'destroyed' commits are still in it.",
+    tip: "Before any scary operation — rebase, reset --hard, filter — note the current hash with git log -1. Undo is then one reset away."
+  },
+  {
+    id: "bisect-hunt",
+    kicker: "Lesson 5",
+    title: "Bisect: Binary Search for Bugs",
+    reading: [
+      "Something broke, and it worked last month — but there are 400 commits in between. Reading them all is misery. <code>git bisect</code> turns the hunt into a <strong>binary search</strong>: tell it one good commit and one bad one, and it checks out the midpoint for you to test.",
+      "Say <code>git bisect good</code> or <code>git bisect bad</code> after each test, and Git halves the remaining range every round. 400 commits take about 9 tests; a thousand take 10. The search ends by naming the <strong>first bad commit</strong> — the exact change that introduced the bug, with author and message attached.",
+      "If your test is a command (a unit test, a build, a script that exits non-zero on failure), <code>git bisect run</code> automates the entire search — Git tests every midpoint itself and hands you the culprit. Finish with <code>git bisect reset</code> to return to where you started."
+    ],
+    commands: [
+      { command: "git bisect start", meaning: "Begin the hunt" },
+      { command: "git bisect bad", meaning: "The current commit is broken" },
+      { command: "git bisect good v1.2.0", meaning: "This older tag/commit was fine" },
+      { command: "git bisect run npm test", meaning: "Let Git run the test and search alone" },
+      { command: "git bisect reset", meaning: "End the hunt, return to your branch" }
+    ],
+    sceneCaption: "Halve the suspects each round until one commit confesses.",
+    tip: "Bisect works best when every commit builds — another reason to keep commits small and green. A broken midpoint gets git bisect skip."
+  },
+  {
+    id: "worktrees",
+    kicker: "Lesson 6",
+    title: "Worktrees",
+    reading: [
+      "An urgent bug report lands while your refactor is mid-flight in a hundred half-edited files. Stash is one answer; a <strong>worktree</strong> is the calmer one: <code>git worktree add ../hotfix main</code> creates a <em>second working folder</em> connected to the <em>same repository</em>.",
+      "Both folders share one <code>.git</code> — one object store, one set of branches, one reflog. Each worktree is checked out on its own branch (Git even refuses to check the same branch out twice). You fix the bug in one folder while the other keeps your refactor exactly as you left it — editors open, build caches warm.",
+      "Commits made in either folder are instantly visible to the other; there is nothing to sync. When the fix has shipped, <code>git worktree remove ../hotfix</code> cleans up the folder. This is also the professional way to run two long test suites on two branches at once."
+    ],
+    commands: [
+      { command: "git worktree add ../hotfix main", meaning: "New folder ../hotfix checked out on main" },
+      { command: "git worktree add -b fix-crash ../fix-crash", meaning: "New folder on a brand-new branch" },
+      { command: "git worktree list", meaning: "Show every folder attached to this repo" },
+      { command: "git worktree remove ../hotfix", meaning: "Detach and delete a worktree folder" },
+      { command: "git worktree prune", meaning: "Clean up records of manually deleted worktrees" }
+    ],
+    sceneCaption: "Two desks, one filing cabinet — no stashing, no switching.",
+    tip: "Keep worktrees as siblings of the main folder (../hotfix, ../review) — putting one inside the repo confuses tools and .gitignore."
+  },
+  {
+    id: "multi-remote",
+    kicker: "Lesson 7",
+    title: "One Folder, Different Repos",
+    reading: [
+      "\"origin\" feels built-in, but it is just the <strong>default nickname</strong> clone gives the URL you cloned from. A remote is nothing more than a named URL — and one local folder can have as many as you like, each a different repository on a different server.",
+      "<code>git remote add backup git@gitlab.com:you/project.git</code> wires a second one up. Now <code>git push origin main</code> and <code>git push backup main</code> publish the same history to two independent homes — a mirror for disaster recovery, a company server plus a public copy, or your fork plus <code>upstream</code> from the PR workflow.",
+      "Every command that talks to the network takes a remote name: <code>git fetch backup</code>, <code>git push backup --all</code>. You can even point origin somewhere new with <code>set-url</code> when a project moves hosts — the folder and its history never notice."
+    ],
+    commands: [
+      { command: "git remote add backup git@gitlab.com:you/project.git", meaning: "Add a second remote under a new name" },
+      { command: "git remote -v", meaning: "List every remote and its URL" },
+      { command: "git push backup main", meaning: "Publish main to the second repo" },
+      { command: "git push backup --all", meaning: "Push every branch there" },
+      { command: "git remote set-url origin <new-url>", meaning: "Point an existing remote at a new home" },
+      { command: "git remote remove backup", meaning: "Forget a remote (history stays local)" }
+    ],
+    sceneCaption: "Remotes are nicknames for URLs — collect as many as you need.",
+    tip: "For a true byte-for-byte mirror, git push --mirror backup copies all branches AND tags — but it also deletes remote branches you don't have, so aim it only at repos that exist to be mirrors."
+  },
+  {
+    id: "history-rewrite",
+    kicker: "Lesson 8",
+    title: "Force Push, Done Safely",
+    reading: [
+      "After a rebase or amend, your branch and its remote copy disagree — a plain <code>git push</code> is rejected as \"non-fast-forward\", because accepting it would throw the old commits away. Sometimes that is exactly what you want: you cleaned the history on purpose.",
+      "<code>git push --force</code> overwrites the remote <em>blindly</em> — including a teammate's commit pushed thirty seconds ago, gone without a trace. <code>git push --force-with-lease</code> is the professional's version: it overwrites <strong>only if the remote still looks like what you last fetched</strong>. If anyone pushed in the meantime, the push fails instead of eating their work.",
+      "One rewrite that force-push alone cannot fix: a <strong>committed secret</strong>. The password is in history, and history is what clones copy. Purge it from every commit with <code>git filter-repo</code> (the maintained successor to filter-branch) — and rotate the secret anyway, because anyone who pulled already has it."
+    ],
+    commands: [
+      { command: "git push --force-with-lease", meaning: "Overwrite the remote branch — unless someone else pushed" },
+      { command: "git push --force", meaning: "Overwrite blindly — capable of erasing teammates' work" },
+      { command: "git fetch", meaning: "Refresh the 'lease' before a lease push" },
+      { command: "git filter-repo --invert-paths --path .env", meaning: "Erase a file from every commit (pip install git-filter-repo)" }
+    ],
+    sceneCaption: "The lease checks nobody pushed meanwhile — then rewrites.",
+    tip: "Force-pushing your own PR branch after a cleanup rebase is normal, expected professional practice. Force-pushing main should be impossible — protect the branch on GitHub so nobody can."
+  },
+  {
+    id: "detective-log",
+    kicker: "Lesson 9",
+    title: "Blame & Pickaxe",
+    reading: [
+      "Half of professional Git is not writing history but <strong>reading</strong> it. <code>git blame file.js</code> annotates every line with the commit that last touched it — hash, author, date. That commit's message (and its PR) usually explains <em>why</em> the line exists, which is the question you actually had.",
+      "Blame only shows the <em>last</em> touch. To find when some code was <strong>born or deleted</strong>, use the pickaxe: <code>git log -S \"applyCoupon\"</code> lists exactly the commits where that string's number of occurrences changed — the commit that introduced it, and the one that removed it.",
+      "Round out the kit with <code>git log -p file</code> (every change to one file, with diffs), <code>--follow</code> to keep tracking through renames, and <code>git shortlog -sn</code> for who has committed what. Ten minutes of detective work regularly saves a day of guessing."
+    ],
+    commands: [
+      { command: "git blame checkout.js", meaning: "Who last touched every line, and in which commit" },
+      { command: "git blame -L 10,20 checkout.js", meaning: "Blame only lines 10–20" },
+      { command: "git log -S \"applyCoupon\"", meaning: "Commits where that string appeared or vanished" },
+      { command: "git log -p checkout.js", meaning: "Every commit that changed this file, with diffs" },
+      { command: "git log --follow old-name.js", meaning: "Keep following a file through renames" },
+      { command: "git shortlog -sn", meaning: "Commit counts per author" }
+    ],
+    sceneCaption: "Every line has a story — blame and -S read it back to you.",
+    tip: "Blame points at a formatting commit? git blame --ignore-rev <hash> skips it — and a .git-blame-ignore-revs file makes the whole team skip it."
+  },
+  {
+    id: "git-hooks",
+    kicker: "Lesson 10",
+    title: "Hooks: Automatic Gatekeepers",
+    reading: [
+      "A hook is a script Git runs at a fixed moment — and if it exits non-zero, the action is <strong>refused</strong>. The workhorse is <code>pre-commit</code>: run the linter and quick tests, and a broken commit simply never happens. <code>commit-msg</code> checks message format; <code>pre-push</code> guards the slower checks.",
+      "Hooks live as executable files in <code>.git/hooks/</code> — Git ships <code>.sample</code> files there; rename one and <code>chmod +x</code> it and it is live. Any language works: shell, Python, Node — Git only cares about the exit code.",
+      "The catch: <code>.git/hooks</code> is <strong>not committed</strong>, so hooks don't follow the repo to teammates' machines. Teams solve this with a framework — <strong>pre-commit</strong> (Python) or <strong>husky</strong> (Node) store hook config in a committed file and install the hooks for everyone. In a genuine emergency, <code>--no-verify</code> skips the gate — spend that sparingly."
+    ],
+    commands: [
+      { command: "ls .git/hooks", meaning: "See the available hook points (.sample files)" },
+      { command: "mv .git/hooks/pre-commit.sample .git/hooks/pre-commit", meaning: "Activate the pre-commit hook" },
+      { command: "chmod +x .git/hooks/pre-commit", meaning: "Hooks must be executable to run" },
+      { command: "git commit --no-verify", meaning: "Emergency bypass — skips pre-commit and commit-msg" }
+    ],
+    sceneCaption: "Exit 0 lets the commit through. Anything else blocks it.",
+    tip: "Keep pre-commit under a few seconds — lint and fast unit tests only. A slow hook trains the team to reach for --no-verify, and then nobody has a gate at all."
+  }
+];
+
+const lessonSets = { beginner: beginnerLessons, intermediate: intermediateLessons, professional: professionalLessons };
+
+const appState = {
+  currentLevel: "beginner",
+  progress: {
+    beginner: { lessonIndex: 0, finished: new Set() },
+    intermediate: { lessonIndex: 0, finished: new Set() },
+    professional: { lessonIndex: 0, finished: new Set() }
+  }
+};
+
+function currentLessons() {
+  return lessonSets[appState.currentLevel];
+}
+
+function currentProgress() {
+  return appState.progress[appState.currentLevel];
+}
+
+const el = id => document.getElementById(id);
+
+function showScreen(name) {
+  el("levelScreen").classList.toggle("is-hidden", name !== "level");
+  el("lessonScreen").classList.toggle("is-hidden", name !== "lesson");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function lessonScreenVisible() {
+  return !el("lessonScreen").classList.contains("is-hidden");
+}
+
+function buildProgressRail(currentIndex) {
+  const rail = el("progressRail");
+  const lessons = currentLessons();
+  const progress = currentProgress();
+  rail.innerHTML = "";
+  lessons.forEach((lesson, i) => {
+    const dot = document.createElement("button");
+    dot.className = "rail-dot" +
+      (progress.finished.has(i) ? " done" : "") +
+      (i === currentIndex ? " current" : "");
+    dot.setAttribute("aria-label", lesson.title);
+    dot.addEventListener("click", () => renderLesson(i));
+    rail.appendChild(dot);
+    if (i < lessons.length - 1) {
+      const link = document.createElement("span");
+      link.className = "rail-link" + (progress.finished.has(i) ? " done" : "");
+      rail.appendChild(link);
+    }
+  });
+}
+
+async function copyText(text, btn) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  }
+  btn.textContent = "Copied ✓";
+  btn.classList.add("copied");
+  setTimeout(() => {
+    btn.textContent = "Copy";
+    btn.classList.remove("copied");
+  }, 1300);
+}
+
+function buildCommandRows(commands) {
+  const list = el("commandList");
+  list.innerHTML = "";
+  commands.forEach(({ command, meaning }) => {
+    if (command.startsWith("#")) {
+      const row = document.createElement("div");
+      row.className = "command-row comment-row";
+      row.innerHTML = `<span class="command-code" style="opacity:.5">${command}</span><span class="command-meaning">${meaning}</span>`;
+      list.appendChild(row);
+      return;
+    }
+    const row = document.createElement("div");
+    row.className = "command-row";
+    const code = document.createElement("code");
+    code.className = "command-code";
+    code.textContent = command;
+    const meaning_el = document.createElement("span");
+    meaning_el.className = "command-meaning";
+    meaning_el.textContent = meaning;
+    const btn = document.createElement("button");
+    btn.className = "command-copy";
+    btn.textContent = "Copy";
+    btn.addEventListener("click", () => copyText(command, btn));
+    row.appendChild(code);
+    row.appendChild(meaning_el);
+    row.appendChild(btn);
+    list.appendChild(row);
+  });
+}
+
+function renderLesson(index) {
+  currentProgress().lessonIndex = index;
+  const lesson = currentLessons()[index];
+  const total = currentLessons().length;
+
+  el("lessonKicker").textContent = lesson.kicker;
+  el("lessonTitle").textContent = lesson.title;
+
+  const reading = el("lessonReading");
+  reading.innerHTML = "";
+  lesson.reading.forEach(para => {
+    const p = document.createElement("p");
+    p.innerHTML = para;
+    reading.appendChild(p);
+  });
+
+  buildCommandRows(lesson.commands);
+  el("lessonTip").textContent = lesson.tip;
+  el("lessonCounter").textContent = `${index + 1} / ${total}`;
+  el("sceneCaption").textContent = lesson.sceneCaption;
+
+  el("prevButton").disabled = index === 0;
+  const nextBtn = el("nextButton");
+  nextBtn.textContent = index === total - 1 ? "Finish ✓" : "Next →";
+
+  buildProgressRail(index);
+  playScene(lesson.id, el("sceneStage"));
+  
+}
+
+function finishCourse() {
+  currentProgress().finished.add(currentProgress().lessonIndex);
+  playSuccess();
+  showScreen("level");
+  const levelCard = document.querySelector("[data-level='" + appState.currentLevel + "']");
+  if (levelCard) {
+    levelCard.classList.add("is-complete");
+    const action = levelCard.querySelector(".level-action");
+    if (action) action.textContent = "Completed — read again ↻";
+  }
+}
+
+function wireNavigation() {
+  el("nextButton").addEventListener("click", () => {
+    const index = currentProgress().lessonIndex;
+    currentProgress().finished.add(index);
+    if (index >= currentLessons().length - 1) {
+      finishCourse();
+    } else {
+      renderLesson(index + 1);
+    }
+  });
+
+  el("prevButton").addEventListener("click", () => {
+    if (currentProgress().lessonIndex > 0) renderLesson(currentProgress().lessonIndex - 1);
+  });
+
+  el("replayButton").addEventListener("click", () => {
+    const lesson = currentLessons()[currentProgress().lessonIndex];
+    playScene(lesson.id, el("sceneStage"));
+    playWhoosh();
+  });
+
+  el("backButton").addEventListener("click", () => showScreen("level"));
+}
+
+function wireLevelCards() {
+  document.querySelectorAll(".level-card").forEach(card => {
+    card.addEventListener("click", () => {
+      const level = card.dataset.level;
+      if (card.classList.contains("is-locked")) {
+        card.classList.add("card-shake");
+        playThud();
+        setTimeout(() => card.classList.remove("card-shake"), 600);
+        return;
+      }
+      if (lessonSets[level]) {
+        appState.currentLevel = level;
+        showScreen("lesson");
+        renderLesson(currentProgress().lessonIndex);
+      }
+    });
+    card.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        card.click();
+      }
+    });
+  });
+
+  el("brandHome").addEventListener("click", () => {
+    if (lessonScreenVisible()) showScreen("level");
+  });
+}
+
+function wireSoundButton() {
+  const btn = el("soundButton");
+  btn.addEventListener("click", () => {
+    const nowEnabled = !soundState.enabled;
+    setSoundEnabled(nowEnabled);
+    btn.setAttribute("aria-pressed", String(nowEnabled));
+    btn.querySelector(".sound-label").textContent = nowEnabled ? "Sound on" : "Sound off";
+    if (nowEnabled) playPop();
+  });
+}
+
+function wireKeyboard() {
+  document.addEventListener("keydown", e => {
+    if (!lessonScreenVisible()) return;
+    if (e.key === "ArrowRight" && !el("nextButton").disabled) el("nextButton").click();
+    if (e.key === "ArrowLeft" && !el("prevButton").disabled) el("prevButton").click();
+  });
+}
+
+function init() {
+  wireLevelCards();
+  wireNavigation();
+  wireSoundButton();
+  wireKeyboard();
+  showScreen("level");
+}
+
+document.addEventListener("DOMContentLoaded", init);
+
+</script>
+</body>
+</html>
