@@ -112,7 +112,7 @@ No framework. No build step. No CDN. No internet required.
 
 ```bash
 # 1 — just open it
-git clone https://github.com/anhafxd/git-visual-book.git
+git clone https://github.com/anhafdev/git-visual-book.git
 cd git-visual-book
 open index.html          # macOS
 start index.html         # Windows
